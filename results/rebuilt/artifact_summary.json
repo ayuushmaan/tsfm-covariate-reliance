@@ -1,0 +1,48 @@
+{
+  "input": "results\\full_sweep.jsonl",
+  "rows": 844,
+  "tasks": 46,
+  "models": [
+    "chronos2",
+    "chronos2_synth",
+    "timesfm3",
+    "timesfm25",
+    "t0",
+    "toto",
+    "bolt",
+    "tirex2",
+    "moirai2"
+  ],
+  "cells": 406,
+  "blind_rows": 272,
+  "nonzero_blind_rows": 0,
+  "max_gap_cell": {
+    "task": "epf_de/xwin",
+    "domain": "EPF price",
+    "model": "chronos2_synth",
+    "n": 2,
+    "intact": 1.418874,
+    "swapped": 3.126435,
+    "timeperm": 2.985138,
+    "swap_gap": 1.70756,
+    "timeperm_gap": 1.566264
+  },
+  "min_gap_cell": {
+    "task": "uk_covid_nation_1W/cumulative/w0|multi3",
+    "domain": "UK COVID",
+    "model": "chronos2_synth",
+    "n": 2,
+    "intact": 3.027116,
+    "swapped": 2.256637,
+    "timeperm": 2.518262,
+    "swap_gap": -0.770479,
+    "timeperm_gap": -0.508854
+  },
+  "outputs": [
+    "table_full.csv",
+    "model_summary.csv",
+    "domain_summary.csv",
+    "figure_full.png",
+    "heatmap_full.png"
+  ]
+}

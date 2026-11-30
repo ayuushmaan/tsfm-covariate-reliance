@@ -1,0 +1,9 @@
+claim_id,section,claim,evidence,proof,status,reproduction_command
+C1,The Probe,Covariate-blind predictors have exactly zero swap gap,"tab:planted; full_sweep.jsonl blind-control rows",Proposition 1 null invariance,ready,"python experiments/run_night1.py --mode dry --seeds 0"
+C2,The Probe,A positive swap gap detects reliance on exchanged covariate variation,"tab:planted; table_full.csv",Proposition 2 detection,ready,"python experiments/run_night1.py --mode dry --seeds 0"
+C3,The Probe,Cross-series swaps preserve the pooled covariate multiset,"tab_inventory.tex protocol labels",Proposition 3 marginal preservation,ready,"python -m pytest tests/test_probes.py -q"
+C4,Planted dose-response,The planted oracle gap grows with beta squared,"results/demo_planted.json; tab:planted",Proposition 5 planted dose-response,ready,"python experiments/run_planted_demo.py --betas 0 0.2 0.4 0.6 0.8 1.0"
+C5,Results,Reliance varies sharply by task and model,"tab:tasks; fig:domain; results/rebuilt/table_full.csv",Not required; descriptive,ready,"python scripts/audit/rebuild_artifacts.py results/full_sweep.jsonl --figures && python scripts/audit/make_paper_figures.py results/rebuilt/table_full.csv --outdir results"
+C6,Results,Accuracy and alignment-sensitive reliance are distinct quantities,"tab:decoupling; fig:scatter; tab:tasks",Proposition 4 non-equivalence,ready,"python -m pytest tests/test_rebuild_artifacts.py -q"
+C7,Results,Near-zero gaps are screens rather than significance claims,"tab:seedspread; seed_spread_5seed.csv",Proposition 2 converse caveat,ready,"python scripts/audit/validate_results.py results/full_sweep.jsonl"
+C8,Reproducibility,The audit is regenerable from one per-cell result bank,"results/full_sweep.jsonl; scripts/audit/*; tests/*",Propositions 1-5 plus validator checks,ready,"python scripts/audit/print_rerun_commands.py && python scripts/audit/merge_sweep_chunks.py && python scripts/audit/validate_results.py results/full_sweep.jsonl"

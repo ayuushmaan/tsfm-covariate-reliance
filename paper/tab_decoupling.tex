@@ -1,19 +1,21 @@
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\small
-\begin{tabular}{@{}llrrl@{}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrl@{}}
 \toprule
 Model & Task & Intact & $\Delta$ & Reading \\
 \midrule
-TFM3 & rossmann\_1D & $0.278$ & $\approx0$ & wins without covariates \\
-TFM3 & solar\_1H & $0.907$ & $+0.18$ & wins mostly without \\
-TFM3 & rohlik\_1D & $0.924$ & $-0.067$ & harmed (uni.\ $0.792$) \\
-Toto & uk\_covid & $1.36$ & $+0.06$ & best reader; TiRex $1.04$ wins \\
-TabPFN & EPF & $1.79$ & $+1.47$ & strongest reader overall \\
-TabPFN & rohlik & --- & $\approx0$ & flat despite accuracy \\
+TFM3 & \texttt{rossmann\_1D} & $0.278$ & $\approx0$ & wins without covariates \\
+TFM3 & \texttt{solar\_1H} & $0.907$ & $+0.18$ & wins mostly without \\
+TFM3 & \texttt{rohlik\_1D} & $0.924$ & $-0.067$ & harmed; uni.\ $0.792$ \\
+Toto & \texttt{uk\_covid} & $1.36$ & $+0.06$ & best reader; TiRex $1.04$ wins \\
+C2-synth & EPF & $0.80$ & $+1.71$ & strongest reader overall \\
+TFM3 & Rohlik & $0.924$ & $-0.068$ & harmed; uni.\ $0.792$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Accuracy and reliance dissociate. TFM3 = TimesFM-3.0; Toto = Toto 1.0;
-TabPFN = TabPFN-TS. ``uni.'' is the separately-run univariate variant on Rohlik.}
+C2-synth = Chronos-2 synthetic variant. ``uni.'' is the separately-run univariate
+variant on Rohlik.}
 \label{tab:decoupling}
-\end{table}
+\end{table*}

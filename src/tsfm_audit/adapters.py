@@ -18,6 +18,7 @@ import numpy as np
 from .harness import PredictFn
 
 CHRONOS2_ID = "amazon/chronos-2"
+CHRONOS2_SYNTH_ID = "autogluon/chronos-2-synth"
 BOLT_ID = "amazon/chronos-bolt-small"  # 48M: cheapest faithful control
 FEV_MINI_YAML = "https://raw.githubusercontent.com/autogluon/fev/main/benchmarks/fev_bench/tasks_mini.yaml"
 
@@ -72,7 +73,9 @@ def arrays_to_long_df(Y_past, X_past, X_future, ids=None, past_ts=None, fut_ts=N
     if past_ts is None:
         base = pd.Timestamp("2020-01-01")
         past_ts = [pd.date_range(base, periods=T, freq="D")] * N
-        fut_ts = [pd.date_range(base + pd.Timedelta(days=T), periods=H, freq="D")] * N
+    if fut_ts is None:
+        start = pd.Timestamp(past_ts[0][-1]) + pd.Timedelta(days=1)
+        fut_ts = [pd.date_range(start, periods=H, freq="D")] * N
     cov_cols = list(col_names) if col_names else [f"cov_{c}" for c in range(C)]
     cat_maps = cat_maps or {}
     if known_names is None:
@@ -164,6 +167,13 @@ def load_chronos2(device_map: str = "cuda"):
     from chronos import Chronos2Pipeline
 
     return Chronos2Pipeline.from_pretrained(CHRONOS2_ID, device_map=device_map)
+
+
+def load_chronos2_synth(device_map: str = "cuda"):
+    """Heavy loader — call ONLY on the GPU box. Downloads synthetic-pretrain ckpt."""
+    from chronos import Chronos2Pipeline
+
+    return Chronos2Pipeline.from_pretrained(CHRONOS2_SYNTH_ID, device_map=device_map)
 
 
 def load_bolt(device_map: str = "cuda"):

@@ -17,31 +17,28 @@
 \setlength{\pdfpagewidth}{8.5in}
 \setlength{\pdfpageheight}{11in}
 
-\title{Do Time-Series Foundation Models Read Their Covariates?}
+\title{Measuring Cross-Series Covariate Reliance in Time-Series Foundation Models}
 \author{Anonymous Submission\\Paper ID \#XXXX}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Across ten open time-series foundation models (TSFMs) and all 46 covariate tasks of
-fev-bench, covariate reliance spans two orders of magnitude and is only weakly related
-to accuracy. We define reliance as the \emph{swap gap}: the accuracy lost when each
-series' covariates are replaced, at inference only, by another series' covariates.
-Marginals are preserved and only target--covariate alignment is broken, so the gap
-isolates use rather than robustness to distribution shift. Three covariate-blind
-controls read exactly $0.000$ in over 70 cells, calibrating the instrument, and a
-planted-signal dose-response, $y_t = 0.6\,y_{t-1} + \beta\,x_{t-3} + \varepsilon$,
-recovers a monotone rise for every checkpoint that self-declares covariate support.
-Reliance ranges from $+1.47$ MASE on electricity-price forecasting to $\approx 0.00$
-on retail. Accuracy decouples from reliance: TimesFM-3 leads on Rossmann and solar
-with small gaps, yet is actively harmed by covariates on Rohlik grocery ($0.924$ vs
-$0.792$ univariate, negative gap on every seed). A per-series linear ridge reference
-is exceeded by up to $22\times$, implying that covariate effects in the wild are
-overwhelmingly nonlinear. The audit covers Chronos-2 (and a synthetic variant),
-TimesFM 3.0/2.5, $t_0$, Toto, TabPFN-TS, TiRex, Moirai 2.0, and Chronos-Bolt. The probe
-is model-agnostic, inference-only, and reuses any benchmark's native covariates, so
-reliance can be reported alongside error in future TSFM evaluations.
+Across nine open time-series foundation models (TSFMs) and all 46 covariate
+tasks of fev-bench, we measure the \emph{swap gap}: the accuracy lost when each series'
+covariates are replaced, at inference only, by another series' covariates. Marginals
+are preserved but target--covariate alignment changes, so the gap measures reliance on
+cross-series variation rather than total covariate use. Three covariate-blind controls
+read exactly $0.000$ in 272 seed-level cells; they pin the no-noise floor, while
+positive planted and real-data gaps show transmission only where they occur. At
+$\beta=1$ the planted law gives $+1.80$ for Chronos-2 (the only model swept from
+$\beta=0$ to $1$), $+1.89$ for TimesFM-3, and $+1.93$ for Chronos-2-synth, but negative
+values for $t_0$ and TimesFM-2.5: the planted test detects strong readers, not a
+universal pass/fail property. Reliance reaches $+1.71$ MASE on electricity prices and
+is near zero on most retail tasks. Gap and accuracy are distinct: over 406 rebuilt
+(model, task) cells the Spearman association is $\rho=-0.04$ ($p=0.40$), so we do not
+claim dependence or independence. The probe is model-agnostic and inference-only;
+reliance should be reported alongside error with these limits stated.
 \end{abstract}
 
 \section{Introduction}
@@ -52,15 +49,16 @@ advertise exactly this---Chronos-2 uses group attention over targets and covaria
 covariates, $t_0$ alternates attention along time and across variates
 \citep{meyer2026t0}, and TabPFN-TS treats known-future covariates as tabular features
 \citep{hoo2025tabpfn}. fev-bench, the first general benchmark with serious covariate
-coverage (46 of 100 tasks), shows that covariates drive state-of-the-art results:
-Chronos-2 reaches 47.0\% skill with covariates versus 40.9\% without
-\citep{shchur2025fev}. This paper measures the usage gap directly: reliance spans two
-orders of magnitude across tasks and is nearly orthogonal to accuracy.
+coverage (46 of 100 tasks). Chronos-2 reports a covariate gain on this benchmark
+\citep{ansari2025chronos2}; we use fev-bench as the task source \citep{shchur2025fev}
+but do not rely on its headline skill numbers. This paper asks how much of that
+covariate-aware accuracy comes from target--covariate alignment.
 
-But there is a gap between \emph{accepting} covariates and \emph{reading} them.
-Benchmarks score models with covariates present; a model that silently ignores them
-keeps its score. fev-bench itself hints at the problem---only a minority of pretrained
-models use covariates at all. Controlled studies confirm the concern for individual
+There is a gap between \emph{accepting} covariates and \emph{reading} them. Benchmarks
+score models with covariates present; a model may use them in ways the score cannot
+reveal, and a model that ignores them keeps its score. A swap probe measures only
+reliance on variation that differs across sibling series or windows. fev-bench itself
+hints at the problem---only a minority of pretrained models use covariates at all. Controlled studies confirm the concern for individual
 pairs of models: TabPFN-TS captures simple synthetic target--covariate relations more
 reliably than Chronos-2 \citep{berthelier2026investigating}, and on forced engineering
 systems the default covariate interfaces of several TSFMs are memoryless, while
@@ -72,16 +70,17 @@ benchmark.
 \paragraph{Contributions.}
 This is an evaluation-methodology contribution---an instrument, not a new
 architecture.
-(1) The \emph{swap-gap} probe: intact versus cross-series-swapped versus
+(1) A \emph{swap-gap} probe: intact versus cross-series-swapped versus
 time-permuted covariates, multi-seed, plus a cross-window variant for tasks without
 sibling series.
-(2) A planted-signal dose-response that bounds the probe's sensitivity, and three
-independent covariate-blind controls that pin its zero.
-(3) A ten-model $\times$ 46-task audit on fev-bench, the first benchmark-wide
-measurement of covariate reliance.
-(4) Evidence that accuracy decouples from reliance, with concrete models that win
-while ignoring covariates and models that are harmed by them, plus a linear
-reference that models exceed by up to $22\times$.
+(2) A planted detector at $\beta=1$, a full dose-response for Chronos-2, and three
+covariate-blind controls that pin the no-noise floor rather than universal
+transmission.
+(3) A nine-model $\times$ 46-task audit on fev-bench, including six
+covariate-capable checkpoints, reported as a screen rather than a significance test.
+(4) Evidence that gap and accuracy are distinct quantities: across 406 cells the
+association is weak and not significant (Spearman $\rho=-0.04$, $p=0.40$), and a
+Rohlik case shows covariates can help even when the swap gap is near zero.
 
 \section{The Probe}
 \subsection{Swap gap}
@@ -126,19 +125,10 @@ y_t = 0.6\,y_{t-1} + \beta\,x_{t-3} + \varepsilon_t, \qquad \beta \in [0, 1],
 \end{equation}
 with AR(1) covariates. Lag 3 forces models to use temporal alignment rather than
 contemporaneous correlation, and the AR coefficient makes history alone a tempting
-shortcut. A model that reads covariates must show a rising gap in $\beta$; a blind
-model stays flat.
-
-\subsection{Linear reference}
-For each task we fit a per-series direct multi-output ridge on own lags plus covariate
-lags, with known-future values entering the design at target time, and one ridge per
-horizon step. We deliberately call it a \emph{reference} rather than a ceiling: it is
-a linear floor against which to express
-\begin{equation}
-\mathrm{capture} \;=\; \frac{\mathrm{MASE}_{\text{bolt}} - \mathrm{MASE}_{\text{model}}}
-{\mathrm{MASE}_{\text{bolt}} - \mathrm{MASE}_{\text{ridge}}} ,
-\end{equation}
-where values above 1 mean the model beats the linear reference.
+shortcut. A model that reads covariates should show a rising gap in $\beta$; a blind
+model stays flat. We verified the full $\beta$ sweep only for Chronos-2; all other
+models were evaluated at $\beta=1$. A negative value at $\beta=1$ therefore means
+``not detected by this law,'' not ``no covariate use.''
 
 \subsection{Metric hygiene and controls}
 MASE returns NaN for unmeasurable series, where the seasonal-naive scale is
@@ -151,178 +141,283 @@ reliance (WQL) needs quantile adapters and a full rerun and is deferred.
 
 \paragraph{Controls.}
 Chronos-Bolt (univariate), TiRex (no covariate support), and Moirai 2.0 (support
-explicitly dropped) cannot read covariates by construction. They must---and do---read
-exactly $0.000$ in more than 70 cells. A naive last-value forecaster is the fourth
-zero-control.
+explicitly dropped) cannot read covariates by construction. They read exactly
+$0.000$ in 272 seed-level cells, pinning the no-noise floor; a naive last-value
+forecaster is the fourth zero-control. These controls do not prove that every adapter
+transmits covariates: a zero gap for a covariate-capable model can also arise when
+covariates are static, shared across siblings, dropped, or simply uninformative under
+a swap. Positive planted and real-data gaps are the evidence of transmission for
+those model--task pairs.
 
 \section{Setup}
-\paragraph{Models.} Ten open checkpoints: Chronos-2 \citep{ansari2025chronos2} and its
+\paragraph{Models.} Nine open checkpoints: Chronos-2 \citep{ansari2025chronos2} and its
 synthetic-pretraining variant, TimesFM-3.0 and TimesFM-2.5 (XReg)
 \citep{das2024timesfm}, $t_0$-alpha \citep{meyer2026t0}, Toto 1.0 \citep{toto2024},
-TabPFN-TS \citep{hoo2025tabpfn}, TiRex \citep{auer2025tirex}, Moirai 2.0
-\citep{liu2025moirai2}, and Chronos-Bolt \citep{ansari2024chronos}. All adapters
+TiRex \citep{auer2025tirex}, Moirai 2.0 \citep{liu2025moirai2}, and Chronos-Bolt
+\citep{ansari2024chronos}. All adapters
 implement one signature, $f(y_{\text{past}}, X_{\text{past}}, X_{\text{future}})
 \rightarrow (N, H)$, so adding a model does not touch the harness.
 
 \paragraph{Tasks and protocol.} All 46 fev-bench tasks that declare covariates
-\citep{shchur2025fev}; the full inventory is in Appendix~A. Known, past-only, and
+\citep{shchur2025fev} are covered; \texttt{m5\_1D} uses the same series subsample
+applied before array conversion, and the full inventory is in Appendix~A. Known, past-only, and
 static columns are taken from the benchmark's own declarations, not from NaN
 heuristics. Categoricals are factorized to codes and decoded by adapters that expect
 strings. Each task is probed at the first evaluation window (window~0) with up to 512
-context steps; the four largest retail tasks are subsampled to 64 series, and
+context steps; large retail tasks are subsampled to 32 or 64 series, and
 multivariate tasks are probed on their first target (flagged \texttt{multi}).
 Gaps are seed means over two to three swap seeds.
 
 \section{Results}
 
-\paragraph{Five findings.}
-(F1)~Three covariate-blind controls read exactly $0.000$ in 70+ cells.
-(F2)~Every checkpoint that self-declares covariate support rises monotonically with
-the planted coefficient $\beta$.
-(F3)~Reliance spans two orders of magnitude across tasks.
-(F4)~Accuracy decouples from reliance.
-(F5)~A per-series linear reference is a floor, not a ceiling.
-The rest of the section supports these five claims; cells we do not rely on are
-labeled as screening observations.
+\paragraph{Four findings.}
+(F1)~Blind controls pin a zero floor; positive gaps establish transmission only
+where they occur.
+(F2)~The planted law detects strong readers at $\beta=1$; a full dose-response is
+verified only for Chronos-2, and three weaker readers are negative.
+(F3)~Swap-gap varies sharply by task, from $+1.71$ MASE on electricity prices to
+near-zero on most static-only retail tasks.
+(F4)~Gap and accuracy are not interchangeable; across 406 rebuilt cells the
+association is weak and not significant ($\rho=-0.04$, $p=0.40$). We do not claim
+dependence or independence. Cells we do not rely on are labeled as screening
+observations.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{study3_decoupling_scatter.png}
-\caption{Accuracy versus reliance, one point per (model, task). The best model on a
-task is often not the one that reads its covariates; the two axes are only weakly
-related. This decoupling is the paper's central finding.}
+\includegraphics[width=0.85\linewidth]{study3_decoupling_scatter.png}
+\caption{Accuracy versus swap-gap, one point per (model, task) cell from the rebuilt
+bank. Illustrative only: the association across 406 cells is weak and not significant
+($\rho=-0.04$, $p=0.40$).}
 \label{fig:scatter}
 \end{figure}
 
 \subsection{The instrument works}
-\input{tab_planted.tex}
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{5.4cm}r@{}}
+\toprule
+Model (planted, $\beta{=}1$) & $\Delta$MASE \\
+\midrule
+Chronos-2-synth & $+1.93$ \\
+TimesFM-3.0 & $+1.89$ \\
+Chronos-2 & $+1.80$ \\
+Toto 1.0 & $+0.27$ / $+0.35$ \\
+$t_0$-alpha & $-0.10$ (stochastic) \\
+TimesFM-2.5 & $-0.03$ \\
+\midrule
+Bolt, TiRex, Moirai-2, naive & $0.000$ \\
+\bottomrule
+\end{tabular}
+\caption{Planted detector at $\beta=1$ ($N=8$). Blind controls are exactly zero;
+Chronos-2 was swept over $\beta$, while other rows are single-$\beta$ observations.
+Negative rows are not detected by this law, not proof of no covariate use.}
+\label{tab:planted}
+\end{table}
 
-Table~\ref{tab:planted} reports the planted experiment at $\beta=1$. Strong readers
-rise with $\beta$ (Chronos-2 verified from $\beta=0$ to $1$); covariate-blind models
-are flat at $0.000$. $t_0$ returns different answers on identical inputs, so it is
-averaged over seeds everywhere and its single-run gap is not interpreted. TimesFM-2.5
-(XReg) and TabPFN-TS are slightly negative on this pure synthetic law, consistent with
-their interfaces substituting same-time linear structure for the lagged dynamics the
-planted law encodes.
+Table~\ref{tab:planted} reports the planted experiment at $\beta=1$. Chronos-2 was
+swept from $\beta=0$ to $1$; Chronos-2-synth and TimesFM-3 are positive at $\beta=1$;
+covariate-blind models are flat at $0.000$. $t_0$ returns different answers on
+identical inputs, so it is averaged over seeds everywhere and its single-run gap is
+not interpreted. TimesFM-2.5 (XReg) and $t_0$ are slightly negative on this pure
+synthetic law. We treat this table as a detector of strong readers, not a universal
+validation of every covariate-capable interface.
 
-\subsection{Reliance spans two orders of magnitude}
+\subsection{Reliance varies sharply across tasks}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{study2_reliance_by_domain.png}
+\includegraphics[width=0.88\textwidth]{study2_reliance_by_domain.png}
 \caption{Swap gap by model and task domain (seed means). Covariate-blind controls are
 flat at zero; reliance ranges from $\sim$0 on retail to more than $+1.4$ MASE on
 energy-price tasks.}
 \label{fig:domain}
 \end{figure*}
 
-Table~\ref{tab:tasks} and Figure~\ref{fig:domain} give the central empirical fact:
-reliance is a property of the (model, task) pair, not of the model. On electricity
-price forecasting (five EPF tasks) TabPFN-TS loses $+1.47$ MASE when covariates are
-swapped, ahead of Chronos-2-synth ($+0.98$), TimesFM-2.5 ($+0.87$), Chronos-2
-($+0.83$), and $t_0$ ($+0.77$). On Rohlik grocery the same probe finds
-$\Delta \in [-0.07, +0.05]$\footnote{Negative gaps are meaningful: they mean the model
-would be better off with someone else's covariates.}, and on restaurant---where only
-static covariates exist---all ten models read exactly $0.000$. Static covariates are
-decorative in these architectures.
+Table~\ref{tab:tasks} and Figure~\ref{fig:domain} show that the swap gap is a
+property of the (model, task) pair. On electricity-price forecasting (five EPF tasks)
+Chronos-2-synth reaches $+1.71$ MASE, ahead of TimesFM-2.5 ($+1.70$), TimesFM-3
+($+1.63$), $t_0$ ($+1.60$), and Chronos-2 ($+1.37$). On Rohlik grocery the same probe
+finds $\Delta \in [-0.07, +0.37]$\footnote{Negative gaps mean the model would be better
+off with someone else's covariates.}; on restaurant---where only static covariates
+exist---eight models read exactly $0.000$ and Toto reads $-0.014$. We report this as
+a range, not a ratio: the upper end is measured against a zero floor, and a zero gap
+can mean decorative, shared, or dropped covariates rather than proof of no input.
 
-\input{tab_tasks.tex}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{1.9cm}p{0.9cm}p{0.8cm}p{5.7cm}p{3.1cm}p{1.8cm}@{}}
+\toprule
+Task (count) & Proto. & Seeds & Top readers, $\Delta$MASE & Near-zero / negative & Best intact \\
+\midrule
+EPF price (5) & xwin & 2 & C2-synth $+1.71$, TFM2.5 $+1.70$, TFM3 $+1.63$, $t_0$ $+1.60$, C2 $+1.37$ & $t_0$ $-0.035$ & C2-synth $0.80$ \\
+ProEnFo (3) & xwin & 2 & C2 $+1.32$, C2-synth $+1.24$, TFM3 $+0.97$ & TFM2.5 $-0.112$ & TFM3 $0.67$ \\
+UCI air (2) & xwin & 2 & C2 $+0.35$, C2-synth $+0.26$, TFM2.5 $+0.20$ & Toto $-0.021$ & C2-synth $1.06$ \\
+Solar (2) & xwin & 2 & $t_0$ $+0.72$, TFM3 $+0.63$, C2-synth $+0.56$ & Toto $-0.027$ & TFM3 $0.91$ \\
+Rohlik (4) & series & 2--3 & TFM3 $+0.37$, TFM3 $+0.32$, C2-synth $+0.24$ & TFM3 $-0.068$, TFM3 $-0.036$ & C2 $0.61$ \\
+UK COVID (4) & series & 2--3 & TFM3 $+0.13$, Toto $+0.08$, Toto $+0.06$ & C2-synth $-0.77$, C2 $-0.35$ & $t_0$ $0.55$ \\
+Rossmann (2) & series & 3 & C2 $+0.019$, C2-synth $+0.017$, TFM3 $+0.016$ & C2 $-0.008$ & C2-synth $0.21$ \\
+Restaurant (1) & series & 2 & --- & eight $0.000$, Toto $-0.014$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{Reliance by task group. C2 is Chronos-2, TFM3/2.5 are TimesFM-3.0/2.5,
+C2-synth is the Chronos-2 synthetic variant. xwin = cross-window derangement for
+single-series tasks; series = cross-series derangement. $\dagger$: TimesFM-2.5
+needs known-future covariates, which UK COVID does not declare. Seed means; best
+intact is the lowest intact MASE on the group. Five cells re-measured with five seeds
+each are in Table~\ref{tab:seedspread}; covariate-blind
+controls are bit-identical at $0.000$ across seeds rather than merely close.
+Per-cell values are in \texttt{results/rebuilt/table\_full.csv}. Zero gaps in
+covariate-capable cells are screening observations: static, shared, dropped, or
+uninformative inputs cannot be separated here.}
+\label{tab:tasks}
+\end{table*}
 
-\subsection{Accuracy decouples from reliance}
-Figure~\ref{fig:scatter} shows that intact accuracy and reliance are only weakly
-related. TimesFM-3 attains the best intact MASE on Rossmann (0.278), solar (0.907), and
-UCI air quality (1.619), yet its gaps there are small ($\Delta \leq 0.18$); on Rohlik
-it is actively harmed by covariates ($0.924$ with versus $0.792$ univariate, negative
-gap on all three seeds). Toto is the best \emph{among covariate users} on UK COVID
-(1.36, $\Delta=+0.06$), yet the outright winner is univariate TiRex (1.04, a screening
-observation at $n=4$ series): on this task every covariate pathway loses to ignoring
-covariates. On Rohlik the same Toto is
-strong (0.69) \emph{without} reliance ($\Delta=-0.02$). TabPFN-TS is the strongest
-reader on EPF ($+1.47$, best of all ten) yet flat zero on Rohlik and Rossmann; there its
-accuracy comes from target history and auto-generated calendar features, not the
-provided covariates.
+\subsection{Gap and accuracy are not interchangeable}
+Figure~\ref{fig:scatter} is suggestive rather than confirmatory. Across all 406
+rebuilt (model, task) cells, the Spearman association between swap gap and intact
+MASE is $\rho=-0.04$ ($p=0.40$): no reliable monotonic relationship. TimesFM-3 is
+strong on solar (0.907) with a moderate gap ($+0.63$), and it is harmed on Rohlik
+($0.924$ with versus $0.792$ univariate, negative gaps on multiple seeds). On UK
+COVID, Toto is a modest reader ($\Delta=+0.06$) but $t_0$ has the lowest intact MASE
+(0.549). These examples motivate reporting gap beside error; they do not establish
+statistical independence.
+
+A second limit is visible in Figure~\ref{fig:rohlik}: Chronos-2 improves substantially
+with covariates relative to a univariate run, while its swap gap is near zero.
+Shared calendar or promotion signals can help every sibling series and therefore
+survive a cross-series swap. The gap measures alignment-sensitive reliance, a lower
+bound on total covariate benefit; a with-versus-without ablation is still required to
+measure that benefit.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{study2_feature_distraction_rohlik.png}
+\includegraphics[width=0.85\linewidth]{study2_feature_distraction_rohlik.png}
 \caption{Rohlik grocery: with versus without covariates. TimesFM-3 is worse with
 covariates; Chronos-2 improves substantially.}
 \label{fig:rohlik}
 \end{figure}
 
-\input{tab_decoupling.tex}
-
-\subsection{The linear reference is a floor}
-\begin{figure}[t]
+\begin{table*}[t]
 \centering
-\includegraphics[width=\linewidth]{study3_linear_ceiling_comparison.png}
-\caption{Model error against the per-series linear ridge reference (capture).
-Values above 1 mean the model beats the linear reference.}
-\label{fig:ceiling}
-\end{figure}
-
-On EPF, capture ranges from $+6$ to $+23$: models beat the linear reference by up to
-$22\times$, and the fitted ridge itself is sometimes worse than the naive baseline.
-On Rohlik capture is $+1.5$ to $+3$; on UK COVID it is mixed. Where the linear model
-loses to naive (solar, UCI, ProEnFo, Rossmann) no linear signal is detectable, yet
-foundation models still extract small positive gaps there. The practical reading is
-that covariate effects in the wild are overwhelmingly nonlinear, and that a linear
-ablative baseline is not a sufficient substitute for the swap probe.
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrl@{}}
+\toprule
+Model & Task & Intact & $\Delta$ & Reading \\
+\midrule
+TFM3 & \texttt{rossmann\_1D} & $0.278$ & $\approx0$ & wins without covariates \\
+TFM3 & \texttt{solar\_1H} & $0.907$ & $+0.18$ & wins mostly without \\
+TFM3 & \texttt{rohlik\_1D} & $0.924$ & $-0.067$ & harmed; uni.\ $0.792$ \\
+Toto & \texttt{uk\_covid} & $1.36$ & $+0.06$ & best reader; TiRex $1.04$ wins \\
+C2-synth & EPF & $0.80$ & $+1.71$ & strongest reader overall \\
+TFM3 & Rohlik & $0.924$ & $-0.068$ & harmed; uni.\ $0.792$ \\
+\bottomrule
+\end{tabular*}
+\caption{Accuracy and reliance dissociate. TFM3 = TimesFM-3.0; Toto = Toto 1.0;
+C2-synth = Chronos-2 synthetic variant. ``uni.'' is the separately-run univariate
+variant on Rohlik.}
+\label{tab:decoupling}
+\end{table*}
 
 \subsection{Noise discipline}
-$t_0$ samples (verified nondeterministic on identical inputs); Toto's sample median
-jitters by $\pm 0.02$ across seeds at 32 samples; the $n=4$ tasks (UK COVID weekly)
-show derangement-lottery sign flips. To measure corruption-draw variance directly
-rather than infer it, we re-ran five headline cells end-to-end in a fresh environment
-(different library versions, re-downloaded data) with five swap seeds each;
-Table~\ref{tab:seedspread} reports the spread. Intact MASE is bit-identical across
-seeds, so the spread is induced by the corruption draw alone. The largest spread is on
-ProEnFo ($0.29\pm0.13$); the small headlined gaps are stable to about $0.01$ (Rohlik
-$0.057\pm0.010$, UCI $0.086\pm0.026$), three to six times their measured spread. The
-UK COVID daily cell is stably negative ($-0.021\pm0.010$), consistent with the weekly
-cells' sign lottery and carrying no argument. The covariate-blind control reads exactly
-$0.000$ in all 25 control runs. Planted effects ($+1.8$) remain two orders of
-magnitude above seed noise, so the audit is a screen, not a significance test; we do
-not claim that near-zero gaps are distinguishable from zero.
+$t_0$ and Toto are stochastic, and small-$n$ cells show sign lottery. A five-cell,
+five-seed rerun in a fresh environment (Table~\ref{tab:seedspread}, appendix) bounds
+corruption-draw spread: ProEnFo $0.291\pm0.130$, Rohlik $0.057\pm0.010$, UCI
+$0.086\pm0.026$, and Bolt exactly $0.000$ in all 25 control runs. The planted effect
+($+1.8$) is well above this noise, but we treat near-zero gaps as screens, not
+significance tests.
 
-\input{tab_seedspread.tex}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Cell & Mean & SD & Min & Max & Intact \\
+\midrule
+EPF (\texttt{np}), C2 & $0.880$ & $0.094$ & $0.772$ & $1.023$ & $1.350$ \\
+ProEnFo \texttt{gfc12}, C2 & $0.291$ & $0.130$ & $0.093$ & $0.415$ & $1.875$ \\
+UCI air 1D, C2 & $0.086$ & $0.026$ & $0.062$ & $0.130$ & $1.129$ \\
+Rohlik sales 1D, C2 & $0.057$ & $0.010$ & $0.044$ & $0.071$ & $3.529$ \\
+UK COVID 1D new, C2 & $-0.021$ & $0.010$ & $-0.031$ & $-0.013$ & $0.639$ \\
+\midrule
+all five, Bolt control & $0.000$ & $0.000$ & $0.000$ & $0.000$ & --- \\
+\bottomrule
+\end{tabular*}
+\caption{Corruption-draw variance: five swap seeds per cell, re-run end-to-end
+in a fresh environment. Intact MASE is bit-identical across the five seeds, so
+SD (sample, $n=5$) is the spread induced by the corruption draw alone.
+EPF/Chronos-2 reproduces the original intact MASE ($1.3499$) and group gap.
+Bolt drops covariates and reads exactly $0.000$ in all 25 control runs.
+Per-seed rows: supplementary \texttt{seed\_spread\_5seed.csv}.}
+\label{tab:seedspread}
+\end{table*}
+
 
 \subsection{Why the gaps are not artifacts}
-Three independent checks rule out the obvious failure modes.
-\emph{(i) Wrong zero.} If an adapter silently dropped covariates, a model that
-self-declares covariate support would read zero. The three blind controls read exactly
-$0.000$ while every self-declared reader shows non-zero gaps on the same tasks, so the
-pipeline does transmit covariates where they exist.
-\emph{(ii) Wrong scale.} A corruption too weak to matter would produce uniformly small
-gaps; instead the planted dose-response recovers a monotone rise in $\beta$ for every
-self-declared reader, at magnitudes far below the real-data gaps.
+Three checks bound the obvious failure modes.
+\emph{(i) Zero floor.} The three blind controls read exactly $0.000$; this shows the
+scorer adds no noise when covariates are absent. It does not rule out a dropped input
+in a specific zero-gap, covariate-capable cell, so we treat those cells as
+uninformative rather than as evidence of no use.
+\emph{(ii) Detection scale.} At $\beta=1$ the planted effect is $+1.80$ for Chronos-2,
+comparable to the largest rebuilt real-data gap ($+1.71$) rather than far below it. The test
+shows the instrument can detect a strong lagged effect; it is not a universal
+sensitivity bound.
 \emph{(iii) Wrapper bug.} Negative gaps are the finding, not an error, and they
 replicate: TimesFM-3's Rohlik harm appears both in the main sweep and in a separately
-coded univariate run ($0.924$ vs $0.792$). Conversely, a wrapper that dropped
-covariates would read $0.000$---exactly what the controls show and nothing else does.
+coded univariate run ($0.924$ vs $0.792$). A wrapper that dropped covariates would
+read $0.000$, but zero alone cannot distinguish dropping from decorative inputs.
 
 \subsection{Practitioner takeaway}
 \begin{itemize}
 \setlength{\itemsep}{0pt}
 \item Covariate-aware accuracy is not evidence of covariate use; run a swap check
 before trusting a model's exogenous inputs.
-\item Reader strength is task-conditional: TabPFN-TS is the strongest reader on
-energy-price tasks, while on grocery retail covariates can \emph{hurt} (TimesFM-3).
-\item All ten models ignore static covariates; encode static information another way
-or drop it.
+\item Reader strength is task-conditional: Chronos-2-synth, TimesFM-2.5, and TimesFM-3
+lead on energy-price tasks, while on grocery retail covariates can \emph{hurt}
+(TimesFM-3).
+\item On the static-only restaurant task eight gaps were zero and Toto was slightly
+negative; we cannot separate decorative inputs from dropped ones without a
+with-versus-without check.
 \end{itemize}
 
 \section{Related work}
-\input{tab_positioning.tex}
 
 \paragraph{Concurrent probes.} Table~\ref{tab:positioning} places the closest work.
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.2cm}p{3.1cm}p{1.5cm}p{2.2cm}p{2.6cm}p{3.0cm}@{}}
+\toprule
+Work & Intervention & Models & Tasks & Calibration & Zero-controls \\
+\midrule
+fev-bench \citep{shchur2025fev} & with vs.\ without covariates & 30+ & 46 of 100 & none & none \\
+Berthelier et al.\ \citep{berthelier2026investigating} & planted relations (identity, sum, aggregate, quadratic) & 2 & synthetic + real & none & not reported \\
+Won \citep{won2026attenuated} & shuffle gain; exact counterfactual inputs & 3 & forced systems; 4 plants & exact counterfactuals & implicit (shuffle of an input-ignoring model is 0) \\
+$t_0$ report \citep{meyer2026t0} & with vs.\ without covariates & 1 family & 30 & none & not reported \\
+\textbf{Ours} & swap across series or windows; time permutation & \textbf{9} & \textbf{46 of 46} & \textbf{planted $\beta$ dose-response; linear reference} & \textbf{3 blind models + naive, 272 cells} \\
+\bottomrule
+\end{tabular}
+\caption{Closest prior probes. The distinguishing combination is benchmark-wide scope
+with a calibrated instrument and explicit zero-controls; each individual ingredient
+appears in earlier work.}
+\label{tab:positioning}
+\end{table*}
+
 \citet{won2026attenuated} define shuffle gain---the error increase when a future input
 is replaced by another window's---and pair it with exact counterfactuals on forced
 engineering systems for three models; \citet{berthelier2026investigating} test planted
 same-time relations for two models; the $t_0$ report \citep{meyer2026t0} uses a
-with-versus-without ablation and finds $+6.3$ skill points from known-future
-covariates, a direction we replicate. Our probe differs in donor structure (sibling
-series or evaluation windows), in calibration (planted dose--response plus three
-independent zero-controls), and in breadth (10 checkpoints, all 46 covariate tasks).
+with-versus-without ablation, finding $+6.3$ skill points from known-future covariates
+while also reporting harm on 11 of 30 tasks; both directions appear in our audit. Our
+probe differs in donor structure (sibling series or evaluation windows), in partial
+calibration (one full dose--response plus three zero-floor controls), and in breadth
+(9 checkpoints, all 46 covariate tasks).
 
 \paragraph{Relation to permutation importance.} The swap is a structured permutation
 test with marginals held fixed. Permutation importance is long established for
@@ -342,57 +437,142 @@ deliberately univariate. fev-bench \citep{shchur2025fev} is our task source and 
 first benchmark to report covariate-specific findings.
 
 \section{Limitations}
-(1) The audit is MASE-only; probabilistic reliance is deferred. (2) Swapping is
-pessimistic where sibling series are nearly identical (Rohlik grocery) and approximate
-across windows (different periods), which is why both extremes are reported rather
-than one aggregate. (3) Four large retail tasks are subsampled to 64 series, and
-multivariate tasks are probed on their first target; gap variance shrinks with series
-count, so these are stated-scope results rather than leaderboard entries. Seed spread is
-measured on five representative cells (Table~\ref{tab:seedspread}); the remaining cells
-keep two seeds. (4) $t_0$ and
-Toto are stochastic; sampling noise is folded into seed means. (5) TimesFM-3 and
-Moirai 2.0 weights are non-commercial. (6) Negative swap gaps are evidence about the
-model's use of the \emph{provided} covariates, not proof that covariates are useless
-in the domain.
+(1) The audit is MASE-only; probabilistic reliance is deferred. (2) The swap detects
+covariates that vary across sibling series or windows. Shared signals can help every
+sibling and leave a near-zero gap (Rohlik/Chronos-2), so the gap is not total covariate
+use. (3) A zero gap can also mean static, dropped, or uninformative inputs; blind
+controls pin only the no-noise floor. Restaurant (eight zero gaps and one negative
+gap), stochastic $t_0$, and zero retail cells are therefore screening observations,
+not detections.
+(4) Each task uses one evaluation window and two or three seeds; five cells are
+re-measured with five seeds (Table~\ref{tab:seedspread}), but near-zero gaps are not
+significance-tested. (5) Four large retail tasks are subsampled to 64 series and
+multivariate tasks use the first target; these are stated-scope screens, not
+leaderboard entries. (6) The capture ratio is unstable where its denominator is near
+zero or negative and is excluded from headline claims; it appears only as an appendix
+diagnostic. (7) $t_0$ and Toto are stochastic; TimesFM-3 and Moirai 2.0 weights are
+non-commercial. (8) Negative swap gaps concern the \emph{provided} covariates, not the
+domain's covariates in general.
 
 \section{Conclusion}
-Covariate reliance is measurable, cheap, and miscalibrated with accuracy. Three
-controls pin the zero, a planted signal pins the scale, and the resulting audit
-separates models that read covariates from models that merely receive them. The probe
-runs inference-only on any benchmark whose tasks declare covariates, and we release
-the harness so that future TSFM evaluations can report reliance alongside error.
+Cross-series covariate reliance is measurable, cheap, and task-conditional. Blind
+controls pin the zero floor, a planted law detects strong readers, and a five-cell
+rerun bounds corruption-draw noise. We do not claim that the swap gap captures all
+covariate use or that it is independent of accuracy. We do show that it is a distinct,
+inference-only axis that can be reported alongside error, with explicit limits on what
+a zero or a near-zero gap can mean.
 
 \bibliographystyle{aaai2027}
 \bibliography{references}
 
 \clearpage
 \appendix
+\section{Formal properties and proofs}
+Let $\mathcal{D}=\{(y_i,Z_i)\}_{i=1}^n$, where $y_i$ is the target history and
+$Z_i=(X_i^{\mathrm{past}},X_i^{\mathrm{future}})$ is the full covariate trajectory.
+Let $\pi$ be a derangement of $\{1,\ldots,n\}$ and let
+$\ell_i(\hat{y})=\mathrm{MASE}(\hat{y},y_i,y_i^{\mathrm{past}})$. The finite-sample
+swap gap is
+$\Delta_\pi=n^{-1}\sum_i[\ell_i(f(y_i,Z_{\pi(i)}))-\ell_i(f(y_i,Z_i))]$.
+For cross-window tasks, index $i$ denotes an evaluation window and $\pi$ is the
+same derangement over windows.
+
+\paragraph{Proposition 1 (null invariance).}
+If $f(y,Z)=g(y)$ for every $Z$, then $\Delta_\pi=0$ for every derangement, seed,
+and loss.
+
+\paragraph{Proof.}
+$f(y_i,Z_i)=g(y_i)=f(y_i,Z_{\pi(i)})$ termwise, so both losses are identical for
+each $i$ and their mean difference is exactly zero. $\square$
+
+\paragraph{Proposition 2 (detection).}
+If an observed $\Delta_\pi\neq0$, then $f$ is not covariate-invariant on the
+evaluated sample: there exists at least one pair $(i,\pi(i))$ for which
+$f(y_i,Z_i)\neq f(y_i,Z_{\pi(i)})$ or for which the loss differs.
+
+\paragraph{Proof.}
+This is the contrapositive of Proposition 1. The converse is false: a
+covariate-sensitive model may still produce $\Delta_\pi\approx0$ when the used
+signal is shared across siblings, dropped by the adapter, or uninformative
+under the swap. Positive gaps are therefore detections of reliance on the
+exchanged variation, not proofs of universal covariate use. $\square$
+
+\paragraph{Proposition 3 (marginal preservation).}
+For cross-series swaps, the multiset $\{Z_i\}_{i=1}^n$ is unchanged by the
+derangement, so every permutation-invariant functional of the pooled covariates
+is preserved exactly.
+
+\paragraph{Proof.}
+A derangement is a bijection of $\{1,\ldots,n\}$; hence
+$\{Z_{\pi(i)}\}_{i=1}^n=\{Z_i\}_{i=1}^n$ as a multiset. Any permutation-invariant
+functional therefore takes the same value before and after the swap. For
+cross-window swaps the same identity holds within the sampled window set; if
+windows are not exchangeable, preservation of the population marginal is only
+approximate, which is why those tasks are labeled separately. $\square$
+
+\paragraph{Proposition 4 (accuracy and reliance are distinct).}
+A model can gain accuracy from covariates and still have $\Delta_\pi=0$.
+
+\paragraph{Proof.}
+Let $y_i=h_i+c+\varepsilon_i$ with a constant $c$ shared by all series and
+$\mathbb{E}[\varepsilon_i]=0$. Take $f(y,Z)=y+c$ and $f(y,\varnothing)=y$. Removing
+covariates increases expected squared error by $c^2$, but swapping $Z_i$ for
+$Z_{\pi(i)}$ leaves $c$ unchanged, so every term in $\Delta_\pi$ is zero. Thus a
+with-versus-without accuracy gap does not imply a swap gap. $\square$
+
+\paragraph{Proposition 5 (planted dose-response).}
+Under the planted law $y=h+\beta u+\varepsilon$ with independent zero-mean
+$\varepsilon$ and i.i.d.\ lags $u,v$, the oracle predictor
+$f(y,u)=h+\beta u$ has expected squared-error swap gap
+$2\beta^2\mathrm{Var}(u)$, which is monotone increasing in $\beta^2$.
+
+\paragraph{Proof.}
+The intact error is $\varepsilon$. The swapped error is
+$\beta(u-v)+\varepsilon$. Because $u$, $v$, and $\varepsilon$ are independent
+and centered,
+$\mathbb{E}[(\beta(u-v)+\varepsilon)^2]-\mathbb{E}[\varepsilon^2]
+=\beta^2\mathbb{E}[(u-v)^2]=2\beta^2\mathrm{Var}(u)$.
+For a common MASE scale the same identity applies to MASE; with heterogeneous
+scales the seed-averaged MASE is a scale-weighted version of this quantity,
+which preserves the directional prediction of the planted detector. $\square$
+
 \section{Task inventory}
-Table~\ref{tab:inventory} lists the 46 fev-bench covariates tasks, the swap protocol
+Table~\ref{tab:inventory} lists all 46 fev-bench covariate tasks, the swap protocol
 (\texttt{series}: cross-series derangement; \texttt{xwin}: cross-window derangement),
-and the seed set. Chunks \texttt{F0a}/\texttt{F0b} are backfill runs. Subsampling
+and the seed set; the merged bank covers all 46, with \texttt{m5\_1D} run through the
+same 64-series preselection used for other large retail datasets.
+Chunks \texttt{F0a}/\texttt{F0b} are backfill runs. Subsampling
 applies only to the large retail datasets; \texttt{--} means all series.
 
 \input{tab_inventory.tex}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.8\textwidth]{study2_domain_reliance.png}
-\caption{Domain-level reliance aggregated across models. Energy-price tasks dominate;
-retail and static-covariate tasks sit near zero.}
-\label{fig:domainagg}
-\end{figure*}
 
 \section{Protocol details}
 All corruptions are applied at inference time only; the target series, its history,
 and the forecast horizon are identical across the intact and corrupted runs, and the
 intact prediction is seed-invariant by construction because the generator drives only
-the corruptions. The derangement is re-drawn up to 100 times so that no series keeps
+the corruptions. The derangement is re-drawn up to 1000 times so that no series keeps
 its own covariates. Known-future columns are swapped only when the benchmark declares
 them known; past-only and static columns stay NaN in the future frame and are dropped
-by adapters with declared-known semantics (e.g., Chronos-2) or handled by the model's
-own featurization (TabPFN-TS). Gaps (store closures) are forward-filled before
+by adapters with declared-known semantics (e.g., Chronos-2) or handled by each
+model's own featurization. Gaps (store closures) are forward-filled before
 probing, with the seed row used to back-fill the first step.
+
+\section{Linear reference (screening only)}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{study3_linear_ceiling_comparison.png}
+\caption{Capture against a per-series linear ridge reference. Values above 1 mean the
+model beats the reference. The denominator can be near zero or negative, so this plot
+is a diagnostic rather than evidence for a headline claim.}
+\label{fig:ceiling}
+\end{figure}
+For each task we fit a direct multi-output ridge on own lags plus covariate lags and
+compute $\mathrm{capture}=(\mathrm{MASE}_{\mathrm{bolt}}-\mathrm{MASE}_{\mathrm{model}})
+/(\mathrm{MASE}_{\mathrm{bolt}}-\mathrm{MASE}_{\mathrm{ridge}})$. On several tasks the
+denominator is near zero or negative because the ridge underperforms a naive baseline;
+on electricity prices this makes capture unstable. We therefore do not use capture to
+claim that effects are overwhelmingly nonlinear, and we retain the plot only to show
+where a linear reference is uninformative.
 
 \section{Reproducibility}
 The harness, adapters, planted generator, ridge reference, conversions, and unit tests

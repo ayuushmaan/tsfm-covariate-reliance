@@ -1,0 +1,82 @@
+domain,model,n_tasks,mean_swap_gap
+EPF price,chronos2,5,0.528214
+EPF price,chronos2_synth,5,0.675207
+EPF price,timesfm3,5,0.479433
+EPF price,timesfm25,5,0.632567
+EPF price,t0,5,0.520542
+EPF price,toto,5,0.096696
+EPF price,bolt,5,0.0
+EPF price,tirex2,5,0.0
+EPF price,moirai2,5,0.0
+Energy systems,chronos2,10,0.042359
+Energy systems,chronos2_synth,10,0.04489
+Energy systems,timesfm3,10,0.019886
+Energy systems,timesfm25,8,0.043158
+Energy systems,t0,10,0.012763
+Energy systems,toto,10,0.023732
+Energy systems,bolt,10,0.0
+Energy systems,tirex2,10,0.0
+Energy systems,moirai2,8,0.0
+Macroeconomic,chronos2,2,0.093484
+Macroeconomic,chronos2_synth,2,0.288317
+Macroeconomic,timesfm3,2,0.150261
+Macroeconomic,timesfm25,2,0.0
+Macroeconomic,t0,2,-0.299573
+Macroeconomic,toto,2,0.083459
+Macroeconomic,bolt,2,0.0
+Macroeconomic,tirex2,2,0.0
+Macroeconomic,moirai2,2,0.0
+ProEnFo,chronos2,3,0.73099
+ProEnFo,chronos2_synth,3,0.735438
+ProEnFo,timesfm3,3,0.582741
+ProEnFo,timesfm25,3,0.18798
+ProEnFo,t0,3,0.30928
+ProEnFo,toto,3,0.029275
+ProEnFo,bolt,3,0.0
+ProEnFo,tirex2,3,0.0
+ProEnFo,moirai2,3,0.0
+Retail,chronos2,14,0.00513
+Retail,chronos2_synth,14,0.011379
+Retail,timesfm3,14,0.023481
+Retail,timesfm25,14,-0.004676
+Retail,t0,14,0.012053
+Retail,toto,14,0.002394
+Retail,bolt,14,0.0
+Retail,tirex2,14,0.0
+Retail,moirai2,12,0.0
+Rohlik,chronos2,4,0.04726
+Rohlik,chronos2_synth,4,0.118696
+Rohlik,timesfm3,4,0.146218
+Rohlik,timesfm25,4,0.081084
+Rohlik,t0,4,0.03573
+Rohlik,toto,4,-0.010938
+Rohlik,bolt,4,0.0
+Rohlik,tirex2,4,0.0
+Rohlik,moirai2,3,0.0
+Solar,chronos2,2,0.269438
+Solar,chronos2_synth,2,0.351823
+Solar,timesfm3,2,0.403387
+Solar,timesfm25,2,0.02115
+Solar,t0,2,0.39892
+Solar,toto,2,-0.006144
+Solar,bolt,2,0.0
+Solar,tirex2,2,0.0
+Solar,moirai2,2,0.0
+UCI air,chronos2,2,0.222947
+UCI air,chronos2_synth,2,0.224304
+UCI air,timesfm3,2,0.111918
+UCI air,timesfm25,2,0.125953
+UCI air,t0,2,0.068704
+UCI air,toto,2,-0.008694
+UCI air,bolt,2,0.0
+UCI air,tirex2,2,0.0
+UCI air,moirai2,2,0.0
+UK COVID,chronos2,4,-0.094642
+UK COVID,chronos2_synth,4,-0.248211
+UK COVID,timesfm3,4,0.022996
+UK COVID,timesfm25,4,0.0
+UK COVID,t0,4,0.003545
+UK COVID,toto,4,0.042874
+UK COVID,bolt,4,0.0
+UK COVID,tirex2,4,0.0
+UK COVID,moirai2,3,0.0

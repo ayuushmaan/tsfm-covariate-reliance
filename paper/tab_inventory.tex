@@ -1,6 +1,7 @@
 \begin{table*}[t]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llllc@{\hspace{1.2em}}llllc@{}}
 \toprule
 Chunk & Task & Proto. & Seeds & Sub. & Chunk & Task & Proto. & Seeds & Sub. \\
@@ -30,7 +31,8 @@ F3 & \texttt{epf\_fr} & xwin & 0,1 & -- & F4 & \texttt{hermes} & series & 0,1 & 
 F3 & \texttt{epf\_pjm} & xwin & 0,1 & -- & F4 & \texttt{walmart} & series & 0,1 & 64 \\
 \bottomrule
 \end{tabular}
-\caption{The 46 fev-bench covariate tasks. Protocol: \texttt{series} = cross-series
+\caption{The 46 fev-bench covariate tasks; the merged bank covers all 46, with
+\texttt{m5\_1D} run through the same 64-series preselection. Protocol: \texttt{series} = cross-series
 derangement, \texttt{xwin} = cross-window derangement. \texttt{F0a}/\texttt{F0b} are
 backfill chunks (extra seeds). Sub. = per-chunk series subsample; \texttt{--} means all
 series. Multivariate tasks are probed on their first target. \texttt{cum.} =

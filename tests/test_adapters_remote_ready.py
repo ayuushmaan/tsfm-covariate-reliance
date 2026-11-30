@@ -63,6 +63,16 @@ def test_long_df_roundtrip():
     assert set(["id", "timestamp", "target"]) <= set(ctx.columns)
 
 
+def test_long_df_derives_future_timestamps_when_only_past_supplied():
+    rng = np.random.default_rng(3)
+    Y, Xp, Xf = rng.normal(size=(2, 6)), rng.normal(size=(2, 6, 1)), rng.normal(size=(2, 3, 1))
+    past_ts = [pd.date_range("2021-01-01", periods=6, freq="D") for _ in range(2)]
+    ctx, fut, covs = arrays_to_long_df(Y, Xp, Xf, past_ts=past_ts)
+    assert ctx.shape[0] == 12 and fut.shape[0] == 6
+    assert covs == ["cov_0"]
+    assert fut["timestamp"].min() == past_ts[0][-1] + pd.Timedelta(days=1)
+
+
 def test_chronos2_wrapper_uses_covariates():
     panel = generate_planted_panel(1.0, PlantedConfig(n_series=8, seed=0))
     r = run_probe(

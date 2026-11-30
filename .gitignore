@@ -10,3 +10,15 @@ results/night1.jsonl
 results/vault/
 *.parquet
 scripts/remote/ship_package.py
+PLAN_WORKSHOP.md
+SCOOP_VERIFY.md
+notebooks/
+paper/build/
+paper/draft.md
+paper/outline.md
+scripts/archive/
+scripts/remote/
+results/demo_figure.png
+results/study2_domain_reliance.png
+results/raw_chunks/parts/
+results/raw_chunks/remote_*.jsonl

@@ -16,6 +16,16 @@ def test_swap_deranges_and_preserves_values():
     assert sorted(map(tuple, Xs[:, :, 0].tolist())) == sorted(map(tuple, X[:, :, 0].tolist()))
 
 
+def test_swap_two_series_is_always_deranged():
+    X = np.arange(2 * 5).reshape(2, 5, 1).astype(float)
+    for seed in range(20):
+        Xs = swap_across_series(X, np.random.default_rng(seed))
+        assert not np.array_equal(Xs[0], X[0])
+        assert not np.array_equal(Xs[1], X[1])
+        assert np.array_equal(Xs[0], X[1])
+        assert np.array_equal(Xs[1], X[0])
+
+
 def test_permute_keeps_marginals():
     rng = np.random.default_rng(1)
     X = np.random.default_rng(2).normal(size=(4, 20, 2))

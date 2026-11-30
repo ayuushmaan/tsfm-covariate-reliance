@@ -1,0 +1,29 @@
+{
+  "path": "results\\full_sweep.jsonl",
+  "rows": 844,
+  "models": 9,
+  "tasks": 46,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "modes": {
+    "real": 844
+  },
+  "blind_rows": 272,
+  "nonzero_blind_rows": 0,
+  "model_counts": {
+    "bolt": 96,
+    "chronos2": 96,
+    "chronos2_synth": 96,
+    "moirai2": 80,
+    "t0": 96,
+    "timesfm25": 92,
+    "timesfm3": 96,
+    "tirex2": 96,
+    "toto": 96
+  },
+  "errors": [],
+  "passed": true
+}

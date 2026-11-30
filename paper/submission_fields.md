@@ -8,13 +8,13 @@ Nov 21, 4:29 PM local — treat Nov 20 as the real target and submit a day early
 ## Title
 
 ```
-Do Time-Series Foundation Models Read Their Covariates?
+Measuring Cross-Series Covariate Reliance in Time-Series Foundation Models
 ```
 
 Alternative (if a subtitle is wanted):
 
 ```
-Do Time-Series Foundation Models Read Their Covariates? A Benchmark-Wide Usage Audit
+Measuring Cross-Series Covariate Reliance: A Swap-Gap Audit of Ten TSFMs
 ```
 
 ## Keywords
@@ -26,13 +26,13 @@ time series foundation models, covariate utilization, evaluation and benchmarkin
 ## TL;DR
 
 ```
-State-of-the-art time-series foundation models often ignore the covariates they are given; a marginal-preserving swap probe, validated on a planted signal and applied to 10 checkpoints over 46 tasks, measures exactly how much they use.
+A marginal-preserving swap probe measures reliance on cross-series covariates across 9 TSFMs and 46 tasks; blind controls pin the zero floor and a planted law detects strong readers, with explicit limits on zero and near-zero gaps.
 ```
 
 ## Abstract
 
 ```
-Across ten open time-series foundation models (TSFMs) and all 46 covariate tasks of fev-bench, covariate reliance spans two orders of magnitude and is only weakly related to accuracy. We define reliance as the swap gap: the accuracy lost when each series' covariates are replaced, at inference only, by another series' covariates. Marginals are preserved and only target-covariate alignment is broken, so the gap isolates use rather than robustness to distribution shift. Three covariate-blind controls read exactly $0.000$ in over 70 cells, calibrating the instrument, and a planted-signal dose-response, $y_t = 0.6\,y_{t-1} + \beta\,x_{t-3} + \varepsilon$, recovers a monotone rise for every checkpoint that self-declares covariate support. Reliance ranges from $+1.47$ MASE on electricity-price forecasting to $\approx 0.00$ on retail. Accuracy decouples from reliance: TimesFM-3 leads on Rossmann and solar with small gaps, yet is actively harmed by covariates on Rohlik grocery ($0.924$ vs $0.792$ univariate, negative gap on every seed). A per-series linear ridge reference is exceeded by up to $22\times$, implying that covariate effects in the wild are overwhelmingly nonlinear. The audit covers Chronos-2 (and a synthetic variant), TimesFM 3.0/2.5, $t_0$, Toto, TabPFN-TS, TiRex, Moirai 2.0, and Chronos-Bolt. The probe is model-agnostic, inference-only, and reuses any benchmark's native covariates, so reliance can be reported alongside error in future TSFM evaluations.
+Across nine open time-series foundation models (TSFMs) and all 46 covariate tasks of fev-bench, we measure the swap gap: the accuracy lost when each series' covariates are replaced, at inference only, by another series' covariates. Marginals are preserved but target-covariate alignment changes, so the gap measures reliance on cross-series variation rather than total covariate use. Three covariate-blind controls read exactly $0.000$ in 272 seed-level cells; they pin the no-noise floor, while positive planted and real-data gaps show transmission only where they occur. At $\beta=1$ the planted law gives $+1.80$ for Chronos-2 (the only model swept from $\beta=0$ to $1$), $+1.89$ for TimesFM-3, and $+1.93$ for Chronos-2-synth, but negative values for $t_0$ and TimesFM-2.5: the planted test detects strong readers, not a universal pass/fail property. Reliance reaches $+1.71$ MASE on electricity prices and is near zero on most retail tasks. Gap and accuracy are distinct: over 406 rebuilt (model, task) cells the Spearman association is $\rho=-0.04$ ($p=0.40$), so we do not claim dependence or independence. The probe is model-agnostic and inference-only; reliance should be reported alongside error with these limits stated.
 ```
 
 ## Form fields
@@ -58,7 +58,7 @@ Across ten open time-series foundation models (TSFMs) and all 46 covariate tasks
 | Fig 2 feature distraction (Rohlik) | `results/study2_feature_distraction_rohlik.png` |
 | Fig 3 domain reliance | `results/study2_domain_reliance.png` |
 | Fig 4 accuracy vs reliance decoupling | `results/study3_decoupling_scatter.png` |
-| Fig 5 linear ceiling / capture | `results/study3_linear_ceiling_comparison.png` |
+| Fig 5 linear reference (appendix) | `results/study3_linear_ceiling_comparison.png` |
 
 Draft mentions `figure1.png`, `figure_full.png`, `heatmap_full.png` — those lived on the
 GPU boxes and are gone; use the five above instead and adjust captions.
@@ -67,8 +67,8 @@ GPU boxes and are gone; use the five above instead and adjust captions.
 
 Files ready in `paper/`: `main.tex`, `references.bib`, `tab_planted.tex`,
 `tab_tasks.tex`, `tab_decoupling.tex`, `tab_inventory.tex`, `tab_positioning.tex`.
-Anonymized supplementary bundle: `paper/build/supplementary_anon.zip` (43 files,
-~89 KB; ignored by git). Upload it in the OpenReview supplementary field.
+Anonymized supplementary bundle: `paper/build/supplementary_anon.zip` (46 files,
+~95 KB; ignored by git). Upload it in the OpenReview supplementary field.
 
 No local LaTeX (`pdflatex`, `tectonic`, `pandoc` all missing). Two routes:
 1. **Overleaf (recommended):** new project from the AAAI-27 author kit (brings

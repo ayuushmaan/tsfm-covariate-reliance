@@ -22,10 +22,13 @@ def swap_across_series(X: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     n = X.shape[0]
     if n < 2:
         raise ValueError("need >=2 series to swap across series")
+    if n == 2:
+        return X[[1, 0]]
     perm = rng.permutation(n)
-    # derange: re-roll until nobody keeps their own (cheap for benchmark n)
     tries = 0
-    while np.any(perm == np.arange(n)) and tries < 100:
+    while np.any(perm == np.arange(n)):
+        if tries >= 1000:
+            raise RuntimeError("failed to generate derangement after 1000 attempts")
         perm = rng.permutation(n)
         tries += 1
     return X[perm]

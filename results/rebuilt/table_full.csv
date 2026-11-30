@@ -1,0 +1,407 @@
+task,domain,model,n,intact,swapped,timeperm,swap_gap,timeperm_gap
+entsoe_15T/xwin,Energy systems,bolt,2,4.680752,4.680752,4.680752,0.0,0.0
+entsoe_15T/xwin,Energy systems,chronos2,2,4.957067,5.117483,4.604647,0.160416,-0.35242
+entsoe_15T/xwin,Energy systems,chronos2_synth,2,5.538142,5.547116,5.419307,0.008974,-0.118834
+entsoe_15T/xwin,Energy systems,moirai2,2,4.508813,4.508813,4.508813,0.0,0.0
+entsoe_15T/xwin,Energy systems,t0,2,5.418753,5.145319,5.419418,-0.273434,0.000665
+entsoe_15T/xwin,Energy systems,timesfm25,2,5.807539,6.466825,5.064439,0.659286,-0.7431
+entsoe_15T/xwin,Energy systems,timesfm3,2,4.849089,4.687673,4.763244,-0.161416,-0.085845
+entsoe_15T/xwin,Energy systems,tirex2,2,4.673913,4.673913,4.673913,0.0,0.0
+entsoe_15T/xwin,Energy systems,toto,2,6.929829,7.04538,7.199954,0.115551,0.270125
+entsoe_1H/xwin,Energy systems,bolt,2,1.044666,1.044666,1.044666,0.0,0.0
+entsoe_1H/xwin,Energy systems,chronos2,2,0.830051,1.070053,1.042082,0.240003,0.212031
+entsoe_1H/xwin,Energy systems,chronos2_synth,2,0.994323,1.243399,1.150514,0.249076,0.156191
+entsoe_1H/xwin,Energy systems,moirai2,2,1.019466,1.019466,1.019466,0.0,0.0
+entsoe_1H/xwin,Energy systems,t0,2,0.860412,1.045683,1.038284,0.185271,0.177872
+entsoe_1H/xwin,Energy systems,timesfm25,2,1.468722,1.410742,1.723083,-0.05798,0.254361
+entsoe_1H/xwin,Energy systems,timesfm3,2,0.929507,0.993197,0.950622,0.06369,0.021114
+entsoe_1H/xwin,Energy systems,tirex2,2,1.887855,1.887855,1.887855,0.0,0.0
+entsoe_1H/xwin,Energy systems,toto,2,1.189149,1.216451,1.19948,0.027302,0.010331
+entsoe_30T/xwin,Energy systems,bolt,2,2.744422,2.744422,2.744422,0.0,0.0
+entsoe_30T/xwin,Energy systems,chronos2,2,2.355619,2.527086,2.510569,0.171468,0.15495
+entsoe_30T/xwin,Energy systems,chronos2_synth,2,2.763574,3.020993,2.975359,0.257419,0.211784
+entsoe_30T/xwin,Energy systems,moirai2,2,2.102571,2.102571,2.102571,0.0,0.0
+entsoe_30T/xwin,Energy systems,t0,2,2.550262,2.580957,3.084918,0.030695,0.534656
+entsoe_30T/xwin,Energy systems,timesfm25,2,3.224929,2.968888,2.387781,-0.256041,-0.837148
+entsoe_30T/xwin,Energy systems,timesfm3,2,2.013335,2.0213,2.138964,0.007965,0.12563
+entsoe_30T/xwin,Energy systems,tirex2,2,3.288533,3.288533,3.288533,0.0,0.0
+entsoe_30T/xwin,Energy systems,toto,2,2.210906,2.198513,2.213467,-0.012392,0.002561
+epf_be/xwin,EPF price,bolt,2,1.187151,1.187151,1.187151,0.0,0.0
+epf_be/xwin,EPF price,chronos2,2,1.205042,1.251253,1.163177,0.046211,-0.041865
+epf_be/xwin,EPF price,chronos2_synth,2,1.074223,1.253569,1.346139,0.179346,0.271916
+epf_be/xwin,EPF price,moirai2,2,1.182467,1.182467,1.182467,0.0,0.0
+epf_be/xwin,EPF price,t0,2,1.170931,1.250628,1.194946,0.079697,0.024015
+epf_be/xwin,EPF price,timesfm25,2,1.157695,1.34523,1.251633,0.187534,0.093938
+epf_be/xwin,EPF price,timesfm3,2,1.046938,1.107638,1.133029,0.0607,0.086092
+epf_be/xwin,EPF price,tirex2,2,1.171911,1.171911,1.171911,0.0,0.0
+epf_be/xwin,EPF price,toto,2,1.087797,1.211876,1.176953,0.124079,0.089156
+epf_de/xwin,EPF price,bolt,2,2.696573,2.696573,2.696573,0.0,0.0
+epf_de/xwin,EPF price,chronos2,2,1.508765,2.8798,2.899004,1.371035,1.390239
+epf_de/xwin,EPF price,chronos2_synth,2,1.418874,3.126435,2.985138,1.70756,1.566264
+epf_de/xwin,EPF price,moirai2,2,2.669607,2.669607,2.669607,0.0,0.0
+epf_de/xwin,EPF price,t0,2,1.200489,2.801412,2.905798,1.600922,1.705309
+epf_de/xwin,EPF price,timesfm25,2,1.43794,3.140795,3.02066,1.702855,1.58272
+epf_de/xwin,EPF price,timesfm3,2,1.292867,2.921038,2.906103,1.628172,1.613236
+epf_de/xwin,EPF price,tirex2,2,2.688397,2.688397,2.688397,0.0,0.0
+epf_de/xwin,EPF price,toto,2,2.860279,2.959431,3.046039,0.099152,0.18576
+epf_fr/xwin,EPF price,bolt,2,0.935352,0.935352,0.935352,0.0,0.0
+epf_fr/xwin,EPF price,chronos2,2,0.831477,1.047203,0.959165,0.215726,0.127688
+epf_fr/xwin,EPF price,chronos2_synth,2,0.796138,1.176763,1.110265,0.380625,0.314127
+epf_fr/xwin,EPF price,moirai2,2,0.993542,0.993542,0.993542,0.0,0.0
+epf_fr/xwin,EPF price,t0,2,0.90548,1.02652,0.986481,0.12104,0.081002
+epf_fr/xwin,EPF price,timesfm25,2,0.950318,1.190524,0.960024,0.240206,0.009706
+epf_fr/xwin,EPF price,timesfm3,2,0.801251,0.953846,0.947826,0.152595,0.146575
+epf_fr/xwin,EPF price,tirex2,2,0.911189,0.911189,0.911189,0.0,0.0
+epf_fr/xwin,EPF price,toto,2,1.007962,1.049949,1.021179,0.041987,0.013217
+epf_np/xwin,EPF price,bolt,2,2.093752,2.093752,2.093752,0.0,0.0
+epf_np/xwin,EPF price,chronos2,2,1.349925,2.174972,2.171157,0.825047,0.821232
+epf_np/xwin,EPF price,chronos2_synth,2,1.536019,2.516842,2.608594,0.980823,1.072575
+epf_np/xwin,EPF price,moirai2,2,2.118911,2.118911,2.118911,0.0,0.0
+epf_np/xwin,EPF price,t0,2,1.494242,2.330545,2.24736,0.836303,0.753118
+epf_np/xwin,EPF price,timesfm25,2,1.88659,2.756709,2.314572,0.870118,0.427982
+epf_np/xwin,EPF price,timesfm3,2,1.669839,2.194779,2.21603,0.52494,0.546191
+epf_np/xwin,EPF price,tirex2,2,2.101269,2.101269,2.101269,0.0,0.0
+epf_np/xwin,EPF price,toto,2,2.387204,2.524906,2.556705,0.137702,0.169501
+epf_pjm/xwin,EPF price,bolt,2,1.063784,1.063784,1.063784,0.0,0.0
+epf_pjm/xwin,EPF price,chronos2,2,0.914215,1.097268,0.961315,0.183052,0.047099
+epf_pjm/xwin,EPF price,chronos2_synth,2,0.964003,1.091684,1.015004,0.127681,0.051001
+epf_pjm/xwin,EPF price,moirai2,2,1.037582,1.037582,1.037582,0.0,0.0
+epf_pjm/xwin,EPF price,t0,2,1.134548,1.099296,1.026249,-0.035251,-0.108299
+epf_pjm/xwin,EPF price,timesfm25,2,1.009745,1.171867,1.029998,0.162122,0.020253
+epf_pjm/xwin,EPF price,timesfm3,2,0.970298,1.001056,0.967329,0.030758,-0.002969
+epf_pjm/xwin,EPF price,tirex2,2,1.016532,1.016532,1.016532,0.0,0.0
+epf_pjm/xwin,EPF price,toto,2,1.009574,1.090133,1.132365,0.080559,0.122792
+favorita_stores_1D/w0,Retail,bolt,2,0.853505,0.853505,0.853505,0.0,0.0
+favorita_stores_1D/w0,Retail,chronos2,2,0.918466,0.923841,0.857429,0.005375,-0.061037
+favorita_stores_1D/w0,Retail,chronos2_synth,2,0.924803,0.935786,0.859105,0.010983,-0.065697
+favorita_stores_1D/w0,Retail,moirai2,2,0.800968,0.800968,0.800968,0.0,0.0
+favorita_stores_1D/w0,Retail,t0,2,0.823443,0.81818,0.813643,-0.005264,-0.0098
+favorita_stores_1D/w0,Retail,timesfm25,2,0.781408,0.785086,0.786384,0.003678,0.004976
+favorita_stores_1D/w0,Retail,timesfm3,2,0.773609,0.783225,0.780574,0.009616,0.006965
+favorita_stores_1D/w0,Retail,tirex2,2,0.794336,0.794336,0.794336,0.0,0.0
+favorita_stores_1D/w0,Retail,toto,2,0.865855,0.873908,0.873073,0.008053,0.007219
+favorita_stores_1M/w0,Retail,bolt,2,2.588764,2.588764,2.588764,0.0,0.0
+favorita_stores_1M/w0,Retail,chronos2,2,2.458695,2.534217,2.600487,0.075522,0.141792
+favorita_stores_1M/w0,Retail,chronos2_synth,2,2.570859,2.588922,2.677199,0.018063,0.10634
+favorita_stores_1M/w0,Retail,moirai2,2,2.665296,2.665296,2.665296,0.0,0.0
+favorita_stores_1M/w0,Retail,t0,2,2.378853,2.475775,2.498091,0.096923,0.119239
+favorita_stores_1M/w0,Retail,timesfm25,2,2.606873,2.57182,2.564988,-0.035053,-0.041885
+favorita_stores_1M/w0,Retail,timesfm3,2,2.220334,2.48546,2.608548,0.265127,0.388214
+favorita_stores_1M/w0,Retail,tirex2,2,2.423516,2.423516,2.423516,0.0,0.0
+favorita_stores_1M/w0,Retail,toto,2,2.124111,2.229254,2.550109,0.105143,0.425998
+favorita_stores_1W/w0,Retail,bolt,2,1.127214,1.127214,1.127214,0.0,0.0
+favorita_stores_1W/w0,Retail,chronos2,2,1.106078,1.092516,1.07483,-0.013562,-0.031248
+favorita_stores_1W/w0,Retail,chronos2_synth,2,1.190192,1.258519,1.24661,0.068327,0.056418
+favorita_stores_1W/w0,Retail,moirai2,2,1.312393,1.312393,1.312393,0.0,0.0
+favorita_stores_1W/w0,Retail,t0,2,1.044651,1.046984,1.07989,0.002333,0.035238
+favorita_stores_1W/w0,Retail,timesfm25,2,1.044937,1.050793,1.060248,0.005857,0.015312
+favorita_stores_1W/w0,Retail,timesfm3,2,1.012254,1.045164,1.039372,0.03291,0.027118
+favorita_stores_1W/w0,Retail,tirex2,2,1.084536,1.084536,1.084536,0.0,0.0
+favorita_stores_1W/w0,Retail,toto,2,1.076016,1.092199,1.072331,0.016183,-0.003685
+favorita_transactions_1D/w0,Retail,bolt,2,0.605986,0.605986,0.605986,0.0,0.0
+favorita_transactions_1D/w0,Retail,chronos2,2,1.031976,1.031976,0.648068,0.0,-0.383908
+favorita_transactions_1D/w0,Retail,chronos2_synth,2,0.953643,0.953643,0.743585,0.0,-0.210058
+favorita_transactions_1D/w0,Retail,moirai2,2,0.567573,0.567573,0.567573,0.0,0.0
+favorita_transactions_1D/w0,Retail,t0,2,0.537792,0.537792,0.541806,0.0,0.004015
+favorita_transactions_1D/w0,Retail,timesfm25,2,0.472017,0.472017,0.489916,0.0,0.0179
+favorita_transactions_1D/w0,Retail,timesfm3,2,0.532626,0.532626,0.523264,0.0,-0.009362
+favorita_transactions_1D/w0,Retail,tirex2,2,0.586885,0.586885,0.586885,0.0,0.0
+favorita_transactions_1D/w0,Retail,toto,2,0.650606,0.650531,0.651015,-7.5e-05,0.000409
+favorita_transactions_1M/w0,Retail,bolt,2,2.470061,2.470061,2.470061,0.0,0.0
+favorita_transactions_1M/w0,Retail,chronos2,2,1.833461,1.833461,1.867103,0.0,0.033642
+favorita_transactions_1M/w0,Retail,chronos2_synth,2,1.916511,1.916511,1.909033,0.0,-0.007478
+favorita_transactions_1M/w0,Retail,moirai2,2,2.011814,2.011814,2.011814,0.0,0.0
+favorita_transactions_1M/w0,Retail,t0,2,2.197134,2.197134,2.076897,0.0,-0.120237
+favorita_transactions_1M/w0,Retail,timesfm25,2,14.509901,14.509901,14.509901,0.0,0.0
+favorita_transactions_1M/w0,Retail,timesfm3,2,1.602614,1.602614,1.769288,0.0,0.166674
+favorita_transactions_1M/w0,Retail,tirex2,2,1.954967,1.954967,1.954967,0.0,0.0
+favorita_transactions_1M/w0,Retail,toto,2,1.417813,1.41438,1.9475,-0.003433,0.529686
+favorita_transactions_1W/w0,Retail,bolt,2,3.223018,3.223018,3.223018,0.0,0.0
+favorita_transactions_1W/w0,Retail,chronos2,2,3.673082,3.673082,3.64047,0.0,-0.032611
+favorita_transactions_1W/w0,Retail,chronos2_synth,2,3.707956,3.707956,3.70255,0.0,-0.005406
+favorita_transactions_1W/w0,Retail,moirai2,2,3.805786,3.805786,3.805786,0.0,0.0
+favorita_transactions_1W/w0,Retail,t0,2,3.773816,3.773816,3.770546,0.0,-0.003269
+favorita_transactions_1W/w0,Retail,timesfm25,2,23.361899,23.361899,23.361899,0.0,0.0
+favorita_transactions_1W/w0,Retail,timesfm3,2,1.428915,1.428915,3.014243,0.0,1.585329
+favorita_transactions_1W/w0,Retail,tirex2,2,3.244933,3.244933,3.244933,0.0,0.0
+favorita_transactions_1W/w0,Retail,toto,2,1.62603,1.548105,3.847004,-0.077924,2.220974
+fred_md_2025/cee/xwin,Macroeconomic,bolt,2,5.649371,5.649371,5.649371,0.0,0.0
+fred_md_2025/cee/xwin,Macroeconomic,chronos2,2,6.057632,6.145885,6.070368,0.088253,0.012736
+fred_md_2025/cee/xwin,Macroeconomic,chronos2_synth,2,5.564538,6.184857,6.346392,0.62032,0.781855
+fred_md_2025/cee/xwin,Macroeconomic,moirai2,2,5.835913,5.835913,5.835913,0.0,0.0
+fred_md_2025/cee/xwin,Macroeconomic,t0,2,5.200764,4.62561,6.52108,-0.575154,1.320316
+fred_md_2025/cee/xwin,Macroeconomic,timesfm25,2,547.426682,547.426682,547.426682,0.0,0.0
+fred_md_2025/cee/xwin,Macroeconomic,timesfm3,2,5.008456,5.361474,5.17584,0.353018,0.167383
+fred_md_2025/cee/xwin,Macroeconomic,tirex2,2,5.1215,5.1215,5.1215,0.0,0.0
+fred_md_2025/cee/xwin,Macroeconomic,toto,2,5.793121,5.811516,6.358704,0.018395,0.565583
+fred_qd_2025/cee/xwin,Macroeconomic,bolt,2,2.384965,2.384965,2.384965,0.0,0.0
+fred_qd_2025/cee/xwin,Macroeconomic,chronos2,2,2.027496,2.126212,2.209776,0.098716,0.18228
+fred_qd_2025/cee/xwin,Macroeconomic,chronos2_synth,2,2.478858,2.435173,2.486646,-0.043686,0.007787
+fred_qd_2025/cee/xwin,Macroeconomic,moirai2,2,2.243186,2.243186,2.243186,0.0,0.0
+fred_qd_2025/cee/xwin,Macroeconomic,t0,2,2.251783,2.227792,2.265345,-0.023991,0.013562
+fred_qd_2025/cee/xwin,Macroeconomic,timesfm25,2,167.019439,167.019439,167.019439,0.0,0.0
+fred_qd_2025/cee/xwin,Macroeconomic,timesfm3,2,1.867213,1.814718,1.811778,-0.052495,-0.055435
+fred_qd_2025/cee/xwin,Macroeconomic,tirex2,2,2.062405,2.062405,2.062405,0.0,0.0
+fred_qd_2025/cee/xwin,Macroeconomic,toto,2,1.755294,1.903818,1.807669,0.148524,0.052376
+gvar/w0|multi6,Energy systems,bolt,2,0.48603,0.48603,0.48603,0.0,0.0
+gvar/w0|multi6,Energy systems,chronos2,2,0.522065,0.522065,0.512166,0.0,-0.0099
+gvar/w0|multi6,Energy systems,chronos2_synth,2,0.50776,0.50776,0.522909,0.0,0.015149
+gvar/w0|multi6,Energy systems,moirai2,2,0.496757,0.496757,0.496757,0.0,0.0
+gvar/w0|multi6,Energy systems,t0,2,0.510237,0.510237,0.495478,0.0,-0.014759
+gvar/w0|multi6,Energy systems,timesfm25,2,1.017438,1.017438,1.017438,0.0,0.0
+gvar/w0|multi6,Energy systems,timesfm3,2,0.491149,0.491149,0.47697,0.0,-0.014179
+gvar/w0|multi6,Energy systems,tirex2,2,0.491024,0.491024,0.491024,0.0,0.0
+gvar/w0|multi6,Energy systems,toto,2,0.513687,0.504749,0.535324,-0.008939,0.021637
+hermes/w0,Retail,bolt,2,0.869739,0.869739,0.869739,0.0,0.0
+hermes/w0,Retail,chronos2,2,0.754741,0.76107,0.756301,0.006329,0.00156
+hermes/w0,Retail,chronos2_synth,2,0.755423,0.758737,0.766622,0.003314,0.011199
+hermes/w0,Retail,moirai2,2,0.919385,0.919385,0.919385,0.0,0.0
+hermes/w0,Retail,t0,2,0.947434,0.993914,1.01719,0.046481,0.069756
+hermes/w0,Retail,timesfm25,2,0.78702,0.785967,0.785978,-0.001054,-0.001042
+hermes/w0,Retail,timesfm3,2,0.760975,0.774791,0.777205,0.013816,0.01623
+hermes/w0,Retail,tirex2,2,0.830204,0.830204,0.830204,0.0,0.0
+hermes/w0,Retail,toto,2,1.321692,1.317779,1.343555,-0.003913,0.021863
+kdd_cup_2022_10T/w0,Energy systems,bolt,2,23.751909,23.751909,23.751909,0.0,0.0
+kdd_cup_2022_10T/w0,Energy systems,chronos2,2,24.630834,24.455082,24.331955,-0.175752,-0.298879
+kdd_cup_2022_10T/w0,Energy systems,chronos2_synth,2,24.555915,24.526014,25.452709,-0.029901,0.896794
+kdd_cup_2022_10T/w0,Energy systems,t0,2,24.619827,24.651291,24.472645,0.031464,-0.147182
+kdd_cup_2022_10T/w0,Energy systems,timesfm3,2,25.968794,25.953833,24.293262,-0.014962,-1.675532
+kdd_cup_2022_10T/w0,Energy systems,tirex2,2,25.872981,25.872981,25.872981,0.0,0.0
+kdd_cup_2022_10T/w0,Energy systems,toto,2,24.594866,24.760199,24.695222,0.165333,0.100356
+kdd_cup_2022_1D/w0,Energy systems,bolt,2,0.896964,0.896964,0.896964,0.0,0.0
+kdd_cup_2022_1D/w0,Energy systems,chronos2,2,0.889862,0.894864,0.890295,0.005002,0.000433
+kdd_cup_2022_1D/w0,Energy systems,chronos2_synth,2,0.900616,0.900104,0.884578,-0.000512,-0.016038
+kdd_cup_2022_1D/w0,Energy systems,moirai2,2,0.875634,0.875634,0.875634,0.0,0.0
+kdd_cup_2022_1D/w0,Energy systems,t0,2,0.92952,0.930741,0.939026,0.001221,0.009506
+kdd_cup_2022_1D/w0,Energy systems,timesfm25,2,1.122509,1.122509,1.122509,0.0,0.0
+kdd_cup_2022_1D/w0,Energy systems,timesfm3,2,0.870846,0.874654,0.87995,0.003809,0.009104
+kdd_cup_2022_1D/w0,Energy systems,tirex2,2,0.863802,0.863802,0.863802,0.0,0.0
+kdd_cup_2022_1D/w0,Energy systems,toto,2,0.848064,0.837453,0.956738,-0.010611,0.108674
+kdd_cup_2022_30T/w0,Energy systems,bolt,2,8.711153,8.711153,8.711153,0.0,0.0
+kdd_cup_2022_30T/w0,Energy systems,chronos2,2,9.868373,9.890827,9.729819,0.022454,-0.138554
+kdd_cup_2022_30T/w0,Energy systems,chronos2_synth,2,9.773963,9.737812,9.707009,-0.036151,-0.066954
+kdd_cup_2022_30T/w0,Energy systems,moirai2,2,10.554674,10.554674,10.554674,0.0,0.0
+kdd_cup_2022_30T/w0,Energy systems,t0,2,9.163639,9.316058,9.726445,0.152418,0.562805
+kdd_cup_2022_30T/w0,Energy systems,timesfm25,2,11.811061,11.811061,11.811061,0.0,0.0
+kdd_cup_2022_30T/w0,Energy systems,timesfm3,2,9.461362,9.761135,8.967578,0.299773,-0.493784
+kdd_cup_2022_30T/w0,Energy systems,tirex2,2,9.4592,9.4592,9.4592,0.0,0.0
+kdd_cup_2022_30T/w0,Energy systems,toto,2,9.404394,9.375525,9.781456,-0.02887,0.377062
+m5_1D,Retail,bolt,2,0.911913,0.911913,0.911913,0.0,0.0
+m5_1D,Retail,chronos2,2,0.883173,0.890687,0.893791,0.007514,0.010618
+m5_1D,Retail,chronos2_synth,2,0.883368,0.898946,0.894715,0.015578,0.011347
+m5_1D,Retail,moirai2,2,0.888528,0.888528,0.888528,0.0,0.0
+m5_1D,Retail,t0,2,0.887188,0.891306,0.895541,0.004118,0.008353
+m5_1D,Retail,timesfm25,2,0.912897,0.912897,0.900598,-0.0,-0.0123
+m5_1D,Retail,timesfm3,2,0.868583,0.877943,0.88079,0.00936,0.012207
+m5_1D,Retail,tirex2,2,0.895524,0.895524,0.895524,0.0,0.0
+m5_1D,Retail,toto,2,0.897887,0.899148,0.90518,0.001261,0.007293
+m5_1M/w0,Retail,bolt,2,1.527727,1.527727,1.527727,0.0,0.0
+m5_1M/w0,Retail,chronos2,2,1.577918,1.580593,1.575765,0.002674,-0.002153
+m5_1M/w0,Retail,chronos2_synth,2,1.550409,1.549361,1.59491,-0.001048,0.044501
+m5_1M/w0,Retail,moirai2,2,1.502839,1.502839,1.502839,0.0,0.0
+m5_1M/w0,Retail,t0,2,1.550141,1.551193,1.566448,0.001053,0.016307
+m5_1M/w0,Retail,timesfm25,2,1.551109,1.551122,1.512183,1.3e-05,-0.038926
+m5_1M/w0,Retail,timesfm3,2,2.200935,2.186438,1.988755,-0.014497,-0.21218
+m5_1M/w0,Retail,tirex2,2,1.548213,1.548213,1.548213,0.0,0.0
+m5_1M/w0,Retail,toto,2,1.688274,1.689329,1.783756,0.001055,0.095482
+m5_1W/w0,Retail,bolt,2,1.45014,1.45014,1.45014,0.0,0.0
+m5_1W/w0,Retail,chronos2,2,1.426045,1.422677,1.459298,-0.003368,0.033253
+m5_1W/w0,Retail,chronos2_synth,2,1.37286,1.371383,1.500096,-0.001477,0.127236
+m5_1W/w0,Retail,moirai2,2,1.510266,1.510266,1.510266,0.0,0.0
+m5_1W/w0,Retail,t0,2,1.385591,1.385779,1.3885,0.000188,0.002909
+m5_1W/w0,Retail,timesfm25,2,1.414504,1.414504,1.41963,-0.0,0.005125
+m5_1W/w0,Retail,timesfm3,2,3.226569,3.218248,2.815432,-0.008321,-0.411137
+m5_1W/w0,Retail,tirex2,2,1.395442,1.395442,1.395442,0.0,0.0
+m5_1W/w0,Retail,toto,2,1.551794,1.551376,1.585616,-0.000418,0.033822
+proenfo_gfc12/xwin,ProEnFo,bolt,2,2.122819,2.122819,2.122819,0.0,0.0
+proenfo_gfc12/xwin,ProEnFo,chronos2,2,1.874629,2.169199,2.158219,0.29457,0.28359
+proenfo_gfc12/xwin,ProEnFo,chronos2_synth,2,1.878148,2.326392,2.219599,0.448244,0.341451
+proenfo_gfc12/xwin,ProEnFo,moirai2,2,2.092408,2.092408,2.092408,0.0,0.0
+proenfo_gfc12/xwin,ProEnFo,t0,2,2.379631,2.403148,2.279339,0.023517,-0.100292
+proenfo_gfc12/xwin,ProEnFo,timesfm25,2,2.06395,1.951935,1.257047,-0.112015,-0.806903
+proenfo_gfc12/xwin,ProEnFo,timesfm3,2,1.792898,2.143817,2.091357,0.350919,0.298459
+proenfo_gfc12/xwin,ProEnFo,tirex2,2,2.323422,2.323422,2.323422,0.0,0.0
+proenfo_gfc12/xwin,ProEnFo,toto,2,2.263056,2.304061,2.351446,0.041005,0.08839
+proenfo_gfc14/xwin,ProEnFo,bolt,2,1.20534,1.20534,1.20534,0.0,0.0
+proenfo_gfc14/xwin,ProEnFo,chronos2,2,0.710933,1.28684,1.173735,0.575907,0.462801
+proenfo_gfc14/xwin,ProEnFo,chronos2_synth,2,0.861502,1.380944,1.256093,0.519442,0.394591
+proenfo_gfc14/xwin,ProEnFo,moirai2,2,1.262251,1.262251,1.262251,0.0,0.0
+proenfo_gfc14/xwin,ProEnFo,t0,2,0.913548,1.250247,1.188697,0.336699,0.275148
+proenfo_gfc14/xwin,ProEnFo,timesfm25,2,1.502073,1.873737,0.610338,0.371663,-0.891735
+proenfo_gfc14/xwin,ProEnFo,timesfm3,2,0.672027,1.10418,1.066371,0.432153,0.394345
+proenfo_gfc14/xwin,ProEnFo,tirex2,2,1.288423,1.288423,1.288423,0.0,0.0
+proenfo_gfc14/xwin,ProEnFo,toto,2,1.281433,1.299429,1.339985,0.017996,0.058552
+proenfo_gfc17/xwin,ProEnFo,bolt,2,2.069939,2.069939,2.069939,0.0,0.0
+proenfo_gfc17/xwin,ProEnFo,chronos2,2,1.079772,2.402265,2.162352,1.322493,1.082581
+proenfo_gfc17/xwin,ProEnFo,chronos2_synth,2,1.310307,2.548935,2.417869,1.238628,1.107562
+proenfo_gfc17/xwin,ProEnFo,moirai2,2,1.942316,1.942316,1.942316,0.0,0.0
+proenfo_gfc17/xwin,ProEnFo,t0,2,1.720861,2.288486,2.206367,0.567624,0.485506
+proenfo_gfc17/xwin,ProEnFo,timesfm25,2,1.869969,2.174262,1.024098,0.304293,-0.845872
+proenfo_gfc17/xwin,ProEnFo,timesfm3,2,1.062,2.027152,1.93572,0.965152,0.87372
+proenfo_gfc17/xwin,ProEnFo,tirex2,2,2.053161,2.053161,2.053161,0.0,0.0
+proenfo_gfc17/xwin,ProEnFo,toto,2,2.519895,2.548721,2.680953,0.028825,0.161057
+redset_15T/w0,Energy systems,bolt,2,4.856737,4.856737,4.856737,0.0,0.0
+redset_15T/w0,Energy systems,chronos2,2,4.789154,4.789154,4.789154,0.0,0.0
+redset_15T/w0,Energy systems,chronos2_synth,2,4.914573,4.914573,4.914573,0.0,0.0
+redset_15T/w0,Energy systems,moirai2,2,4.929161,4.929161,4.929161,0.0,0.0
+redset_15T/w0,Energy systems,t0,2,4.863575,4.863575,4.843022,0.0,-0.020553
+redset_15T/w0,Energy systems,timesfm25,2,7.294423,7.294423,7.294423,0.0,0.0
+redset_15T/w0,Energy systems,timesfm3,2,4.840786,4.840786,4.840786,0.0,0.0
+redset_15T/w0,Energy systems,tirex2,2,4.941215,4.941215,4.941215,0.0,0.0
+redset_15T/w0,Energy systems,toto,2,5.057395,5.061155,5.042648,0.00376,-0.014747
+redset_1H/w0,Energy systems,bolt,2,0.651023,0.651023,0.651023,0.0,0.0
+redset_1H/w0,Energy systems,chronos2,2,0.572913,0.572913,0.572913,0.0,0.0
+redset_1H/w0,Energy systems,chronos2_synth,2,0.618784,0.618784,0.618784,0.0,0.0
+redset_1H/w0,Energy systems,moirai2,2,0.62119,0.62119,0.62119,0.0,0.0
+redset_1H/w0,Energy systems,t0,2,0.676501,0.676501,0.698629,0.0,0.022128
+redset_1H/w0,Energy systems,timesfm25,2,4.095572,4.095572,4.095572,0.0,0.0
+redset_1H/w0,Energy systems,timesfm3,2,0.604731,0.604731,0.604731,0.0,0.0
+redset_1H/w0,Energy systems,tirex2,2,0.592216,0.592216,0.592216,0.0,0.0
+redset_1H/w0,Energy systems,toto,2,0.727914,0.719354,0.729687,-0.008559,0.001773
+redset_5T/w0,Energy systems,bolt,2,1.53031,1.53031,1.53031,0.0,0.0
+redset_5T/w0,Energy systems,chronos2,2,1.336464,1.336464,1.336464,0.0,0.0
+redset_5T/w0,Energy systems,chronos2_synth,2,1.358414,1.358414,1.358414,0.0,0.0
+redset_5T/w0,Energy systems,t0,2,1.35989,1.35989,1.369678,0.0,0.009789
+redset_5T/w0,Energy systems,timesfm3,2,1.325535,1.325535,1.325535,0.0,0.0
+redset_5T/w0,Energy systems,tirex2,2,1.461276,1.461276,1.461276,0.0,0.0
+redset_5T/w0,Energy systems,toto,2,1.448529,1.443276,1.446066,-0.005253,-0.002463
+restaurant/w0,Retail,bolt,2,1.723903,1.723903,1.723903,0.0,0.0
+restaurant/w0,Retail,chronos2,2,1.761552,1.761552,1.799544,0.0,0.037992
+restaurant/w0,Retail,chronos2_synth,2,1.627319,1.627319,1.625783,0.0,-0.001536
+restaurant/w0,Retail,moirai2,2,1.697017,1.697017,1.697017,0.0,0.0
+restaurant/w0,Retail,t0,2,1.592239,1.592239,1.598349,0.0,0.00611
+restaurant/w0,Retail,timesfm25,2,3.328532,3.328532,3.328532,0.0,0.0
+restaurant/w0,Retail,timesfm3,2,5.399186,5.399186,5.399186,0.0,0.0
+restaurant/w0,Retail,tirex2,2,1.614795,1.614795,1.614795,0.0,0.0
+restaurant/w0,Retail,toto,2,1.944836,1.931083,2.027091,-0.013754,0.082255
+rohlik_orders_1D/w0,Rohlik,bolt,3,0.892436,0.892436,0.892436,0.0,0.0
+rohlik_orders_1D/w0,Rohlik,chronos2,3,0.613849,0.661061,0.685784,0.047212,0.071936
+rohlik_orders_1D/w0,Rohlik,chronos2_synth,3,0.622783,0.673926,0.697827,0.051142,0.075044
+rohlik_orders_1D/w0,Rohlik,t0,3,0.684503,0.709892,0.672964,0.02539,-0.011538
+rohlik_orders_1D/w0,Rohlik,timesfm25,3,0.755627,0.771005,0.743054,0.015377,-0.012574
+rohlik_orders_1D/w0,Rohlik,timesfm3,3,0.924377,0.856838,0.831559,-0.06754,-0.092819
+rohlik_orders_1D/w0,Rohlik,tirex2,3,0.749717,0.749717,0.749717,0.0,0.0
+rohlik_orders_1D/w0,Rohlik,toto,3,0.697369,0.665722,0.688708,-0.031646,-0.00866
+rohlik_orders_1W/w0,Rohlik,bolt,2,1.065814,1.065814,1.065814,0.0,0.0
+rohlik_orders_1W/w0,Rohlik,chronos2,2,1.046727,1.058343,1.02295,0.011615,-0.023777
+rohlik_orders_1W/w0,Rohlik,chronos2_synth,2,1.017352,1.000766,0.930561,-0.016586,-0.086791
+rohlik_orders_1W/w0,Rohlik,moirai2,2,0.944232,0.944232,0.944232,0.0,0.0
+rohlik_orders_1W/w0,Rohlik,t0,2,0.961532,0.954492,0.968995,-0.00704,0.007463
+rohlik_orders_1W/w0,Rohlik,timesfm25,2,1.118204,1.267627,1.118229,0.149423,2.5e-05
+rohlik_orders_1W/w0,Rohlik,timesfm3,2,0.960293,0.924489,0.925557,-0.035803,-0.034736
+rohlik_orders_1W/w0,Rohlik,tirex2,2,1.012227,1.012227,1.012227,0.0,0.0
+rohlik_orders_1W/w0,Rohlik,toto,2,1.003532,1.010765,1.018544,0.007233,0.015011
+rohlik_sales_1D/w0,Rohlik,bolt,2,3.750897,3.750897,3.750897,0.0,0.0
+rohlik_sales_1D/w0,Rohlik,chronos2,2,3.529431,3.580386,3.586728,0.050955,0.057297
+rohlik_sales_1D/w0,Rohlik,chronos2_synth,2,3.343266,3.587412,3.657423,0.244146,0.314157
+rohlik_sales_1D/w0,Rohlik,moirai2,2,3.677599,3.677599,3.677599,0.0,0.0
+rohlik_sales_1D/w0,Rohlik,t0,2,3.479763,3.576945,3.625113,0.097182,0.14535
+rohlik_sales_1D/w0,Rohlik,timesfm25,2,3.599144,3.641671,3.658681,0.042527,0.059537
+rohlik_sales_1D/w0,Rohlik,timesfm3,2,3.354112,3.670409,3.649982,0.316298,0.29587
+rohlik_sales_1D/w0,Rohlik,tirex2,2,3.64132,3.64132,3.64132,0.0,0.0
+rohlik_sales_1D/w0,Rohlik,toto,2,3.50407,3.507252,3.660776,0.003182,0.156706
+rohlik_sales_1W/w0,Rohlik,bolt,2,2.552847,2.552847,2.552847,0.0,0.0
+rohlik_sales_1W/w0,Rohlik,chronos2,2,2.395146,2.474405,2.551938,0.079259,0.156793
+rohlik_sales_1W/w0,Rohlik,chronos2_synth,2,2.425022,2.621103,2.629973,0.196081,0.204951
+rohlik_sales_1W/w0,Rohlik,moirai2,2,2.670882,2.670882,2.670882,0.0,0.0
+rohlik_sales_1W/w0,Rohlik,t0,2,2.603252,2.63064,2.636223,0.027389,0.032972
+rohlik_sales_1W/w0,Rohlik,timesfm25,2,2.514631,2.631639,2.670596,0.117008,0.155965
+rohlik_sales_1W/w0,Rohlik,timesfm3,2,2.702213,3.07413,2.789823,0.371917,0.08761
+rohlik_sales_1W/w0,Rohlik,tirex2,2,2.505243,2.505243,2.505243,0.0,0.0
+rohlik_sales_1W/w0,Rohlik,toto,2,2.532629,2.510107,2.547361,-0.022522,0.014732
+rossmann_1D/w0,Retail,bolt,3,0.526802,0.526802,0.526802,0.0,0.0
+rossmann_1D/w0,Retail,chronos2,3,0.222323,0.24141,0.498111,0.019088,0.275788
+rossmann_1D/w0,Retail,chronos2_synth,3,0.212179,0.229279,0.512291,0.017101,0.300112
+rossmann_1D/w0,Retail,t0,3,0.276031,0.289243,0.522551,0.013212,0.24652
+rossmann_1D/w0,Retail,timesfm25,3,0.258941,0.267479,0.516753,0.008538,0.257813
+rossmann_1D/w0,Retail,timesfm3,3,0.212257,0.228703,0.519014,0.016446,0.306758
+rossmann_1D/w0,Retail,tirex2,3,0.538094,0.538094,0.538094,0.0,0.0
+rossmann_1D/w0,Retail,toto,3,0.535311,0.535332,0.540896,2.2e-05,0.005585
+rossmann_1W/w0,Retail,bolt,3,0.627075,0.627075,0.627075,0.0,0.0
+rossmann_1W/w0,Retail,chronos2,3,0.431553,0.423309,0.605156,-0.008244,0.173603
+rossmann_1W/w0,Retail,chronos2_synth,3,0.358896,0.361485,0.626915,0.002588,0.268019
+rossmann_1W/w0,Retail,t0,3,0.33177,0.334187,0.666626,0.002417,0.334856
+rossmann_1W/w0,Retail,timesfm25,3,0.315024,0.316007,0.633439,0.000983,0.318415
+rossmann_1W/w0,Retail,timesfm3,3,0.338528,0.337706,0.654306,-0.000822,0.315778
+rossmann_1W/w0,Retail,tirex2,3,0.67294,0.67294,0.67294,0.0,0.0
+rossmann_1W/w0,Retail,toto,3,0.638405,0.633733,0.634336,-0.004672,-0.004069
+solar_with_weather_15T/xwin,Solar,bolt,2,2.8268,2.8268,2.8268,0.0,0.0
+solar_with_weather_15T/xwin,Solar,chronos2,2,2.557837,3.025678,2.999982,0.46784,0.442144
+solar_with_weather_15T/xwin,Solar,chronos2_synth,2,2.503177,3.058946,3.048191,0.555769,0.545014
+solar_with_weather_15T/xwin,Solar,moirai2,2,3.114339,3.114339,3.114339,0.0,0.0
+solar_with_weather_15T/xwin,Solar,t0,2,2.460576,3.178747,3.155417,0.718171,0.694841
+solar_with_weather_15T/xwin,Solar,timesfm25,2,6.34036,6.39685,3.297484,0.05649,-3.042876
+solar_with_weather_15T/xwin,Solar,timesfm3,2,2.210637,2.840673,2.714502,0.630036,0.503865
+solar_with_weather_15T/xwin,Solar,tirex2,2,2.918312,2.918312,2.918312,0.0,0.0
+solar_with_weather_15T/xwin,Solar,toto,2,2.988883,2.961484,2.998318,-0.027398,0.009435
+solar_with_weather_1H/xwin,Solar,bolt,2,1.203048,1.203048,1.203048,0.0,0.0
+solar_with_weather_1H/xwin,Solar,chronos2,2,1.100135,1.17117,1.23381,0.071036,0.133676
+solar_with_weather_1H/xwin,Solar,chronos2_synth,2,1.005526,1.153403,1.134146,0.147877,0.128619
+solar_with_weather_1H/xwin,Solar,moirai2,2,1.103543,1.103543,1.103543,0.0,0.0
+solar_with_weather_1H/xwin,Solar,t0,2,1.132291,1.21196,1.223073,0.079669,0.090782
+solar_with_weather_1H/xwin,Solar,timesfm25,2,1.816953,1.802764,1.41744,-0.014189,-0.399513
+solar_with_weather_1H/xwin,Solar,timesfm3,2,0.907457,1.084194,1.074238,0.176737,0.166781
+solar_with_weather_1H/xwin,Solar,tirex2,2,1.227336,1.227336,1.227336,0.0,0.0
+solar_with_weather_1H/xwin,Solar,toto,2,1.064387,1.079496,1.10975,0.015109,0.045363
+uci_air_quality_1D/xwin,UCI air,bolt,2,1.106653,1.106653,1.106653,0.0,0.0
+uci_air_quality_1D/xwin,UCI air,chronos2,2,1.129281,1.230479,1.163862,0.101198,0.03458
+uci_air_quality_1D/xwin,UCI air,chronos2_synth,2,1.056703,1.250337,1.213645,0.193634,0.156942
+uci_air_quality_1D/xwin,UCI air,moirai2,2,1.152637,1.152637,1.152637,0.0,0.0
+uci_air_quality_1D/xwin,UCI air,t0,2,1.118672,1.185326,1.187524,0.066654,0.068852
+uci_air_quality_1D/xwin,UCI air,timesfm25,2,1.121069,1.322144,1.088727,0.201075,-0.032342
+uci_air_quality_1D/xwin,UCI air,timesfm3,2,1.06202,1.155834,1.123583,0.093814,0.061563
+uci_air_quality_1D/xwin,UCI air,tirex2,2,1.117323,1.117323,1.117323,0.0,0.0
+uci_air_quality_1D/xwin,UCI air,toto,2,1.260335,1.264238,1.25498,0.003903,-0.005355
+uci_air_quality_1H/xwin|multi4,UCI air,bolt,2,1.755635,1.755635,1.755635,0.0,0.0
+uci_air_quality_1H/xwin|multi4,UCI air,chronos2,2,1.751463,2.09616,1.756278,0.344697,0.004815
+uci_air_quality_1H/xwin|multi4,UCI air,chronos2_synth,2,1.857825,2.112799,1.956261,0.254974,0.098436
+uci_air_quality_1H/xwin|multi4,UCI air,moirai2,2,1.721375,1.721375,1.721375,0.0,0.0
+uci_air_quality_1H/xwin|multi4,UCI air,t0,2,1.793483,1.864236,1.852886,0.070753,0.059403
+uci_air_quality_1H/xwin|multi4,UCI air,timesfm25,2,1.989184,2.040015,1.845657,0.050832,-0.143526
+uci_air_quality_1H/xwin|multi4,UCI air,timesfm3,2,1.619019,1.74904,1.775889,0.130021,0.15687
+uci_air_quality_1H/xwin|multi4,UCI air,tirex2,2,1.702064,1.702064,1.702064,0.0,0.0
+uci_air_quality_1H/xwin|multi4,UCI air,toto,2,1.796428,1.775137,1.815843,-0.021291,0.019415
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,bolt,3,2.656633,2.656633,2.656633,0.0,0.0
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,chronos2,3,1.790831,1.839153,2.211084,0.048322,0.420253
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,chronos2_synth,3,1.916603,1.891075,1.949757,-0.025528,0.033154
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,t0,3,4.155915,4.182268,4.201431,0.026353,0.045517
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,timesfm25,3,171.547255,171.547255,171.547255,0.0,0.0
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,timesfm3,3,3.612706,3.744286,6.636231,0.13158,3.023525
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,tirex2,3,1.038149,1.038149,1.038149,0.0,0.0
+uk_covid_nation_1D/cumulative/w0|multi3,UK COVID,toto,3,1.354958,1.418037,1.29545,0.063079,-0.059508
+uk_covid_nation_1D/new/w0|multi3,UK COVID,bolt,2,0.631017,0.631017,0.631017,0.0,0.0
+uk_covid_nation_1D/new/w0|multi3,UK COVID,chronos2,2,0.638803,0.616939,0.636683,-0.021864,-0.00212
+uk_covid_nation_1D/new/w0|multi3,UK COVID,chronos2_synth,2,0.685343,0.67849,0.679267,-0.006853,-0.006075
+uk_covid_nation_1D/new/w0|multi3,UK COVID,moirai2,2,0.562021,0.562021,0.562021,0.0,0.0
+uk_covid_nation_1D/new/w0|multi3,UK COVID,t0,2,0.548812,0.557691,0.56985,0.00888,0.021038
+uk_covid_nation_1D/new/w0|multi3,UK COVID,timesfm25,2,1.554696,1.554696,1.554696,0.0,0.0
+uk_covid_nation_1D/new/w0|multi3,UK COVID,timesfm3,2,0.568056,0.577576,0.590732,0.00952,0.022676
+uk_covid_nation_1D/new/w0|multi3,UK COVID,tirex2,2,0.567212,0.567212,0.567212,0.0,0.0
+uk_covid_nation_1D/new/w0|multi3,UK COVID,toto,2,0.605813,0.580144,0.577841,-0.025669,-0.027972
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,bolt,2,2.444628,2.444628,2.444628,0.0,0.0
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,chronos2,2,2.339756,1.990749,2.70571,-0.349008,0.365954
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,chronos2_synth,2,3.027116,2.256637,2.518262,-0.770479,-0.508854
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,moirai2,2,2.420798,2.420798,2.420798,0.0,0.0
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,t0,2,3.778525,3.800577,3.971033,0.022053,0.192509
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,timesfm25,2,77.022739,77.022739,77.022739,0.0,0.0
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,timesfm3,2,1.055082,1.011743,0.902398,-0.043339,-0.152684
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,tirex2,2,2.387225,2.387225,2.387225,0.0,0.0
+uk_covid_nation_1W/cumulative/w0|multi3,UK COVID,toto,2,2.253389,2.310368,2.393605,0.056979,0.140216
+uk_covid_nation_1W/new/w0|multi3,UK COVID,bolt,2,2.255373,2.255373,2.255373,0.0,0.0
+uk_covid_nation_1W/new/w0|multi3,UK COVID,chronos2,2,2.003653,1.947634,2.110863,-0.056019,0.107209
+uk_covid_nation_1W/new/w0|multi3,UK COVID,chronos2_synth,2,2.640081,2.450098,2.632782,-0.189984,-0.0073
+uk_covid_nation_1W/new/w0|multi3,UK COVID,moirai2,2,2.167851,2.167851,2.167851,0.0,0.0
+uk_covid_nation_1W/new/w0|multi3,UK COVID,t0,2,2.080909,2.037802,2.132033,-0.043107,0.051124
+uk_covid_nation_1W/new/w0|multi3,UK COVID,timesfm25,2,5.563354,5.563354,5.563354,0.0,0.0
+uk_covid_nation_1W/new/w0|multi3,UK COVID,timesfm3,2,2.035093,2.029317,2.202255,-0.005776,0.167162
+uk_covid_nation_1W/new/w0|multi3,UK COVID,tirex2,2,1.937588,1.937588,1.937588,0.0,0.0
+uk_covid_nation_1W/new/w0|multi3,UK COVID,toto,2,1.915962,1.993068,2.034715,0.077106,0.118753
+walmart/w0,Retail,bolt,2,1.103952,1.103952,1.103952,0.0,0.0
+walmart/w0,Retail,chronos2,2,1.20544,1.185937,1.167195,-0.019503,-0.038245
+walmart/w0,Retail,chronos2_synth,2,1.241945,1.267816,1.257899,0.025871,0.015953
+walmart/w0,Retail,moirai2,2,1.182374,1.182374,1.182374,0.0,0.0
+walmart/w0,Retail,t0,2,1.196425,1.203707,1.222558,0.007283,0.026133
+walmart/w0,Retail,timesfm25,2,1.292881,1.24446,1.233909,-0.048421,-0.058972
+walmart/w0,Retail,timesfm3,2,1.181146,1.186241,1.232902,0.005094,0.051756
+walmart/w0,Retail,tirex2,2,1.165963,1.165963,1.165963,0.0,0.0
+walmart/w0,Retail,toto,2,1.246099,1.252082,1.20735,0.005983,-0.038748
