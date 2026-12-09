@@ -11,7 +11,7 @@ from scipy.stats import spearmanr
 
 MODEL_ORDER = [
     "chronos2", "chronos2_synth", "timesfm3", "timesfm25", "t0",
-    "toto", "bolt", "tirex2", "moirai2",
+    "toto", "tabpfn_ts", "bolt", "tirex2", "moirai2",
 ]
 
 

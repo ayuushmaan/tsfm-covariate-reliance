@@ -5,6 +5,7 @@ EPF price,timesfm3,5,0.479433
 EPF price,timesfm25,5,0.632567
 EPF price,t0,5,0.520542
 EPF price,toto,5,0.096696
+EPF price,tabpfn_ts,5,0.935734
 EPF price,bolt,5,0.0
 EPF price,tirex2,5,0.0
 EPF price,moirai2,5,0.0
@@ -14,6 +15,7 @@ Energy systems,timesfm3,10,0.019886
 Energy systems,timesfm25,8,0.043158
 Energy systems,t0,10,0.012763
 Energy systems,toto,10,0.023732
+Energy systems,tabpfn_ts,10,0.041848
 Energy systems,bolt,10,0.0
 Energy systems,tirex2,10,0.0
 Energy systems,moirai2,8,0.0
@@ -23,6 +25,7 @@ Macroeconomic,timesfm3,2,0.150261
 Macroeconomic,timesfm25,2,0.0
 Macroeconomic,t0,2,-0.299573
 Macroeconomic,toto,2,0.083459
+Macroeconomic,tabpfn_ts,2,1.043224
 Macroeconomic,bolt,2,0.0
 Macroeconomic,tirex2,2,0.0
 Macroeconomic,moirai2,2,0.0
@@ -32,6 +35,7 @@ ProEnFo,timesfm3,3,0.582741
 ProEnFo,timesfm25,3,0.18798
 ProEnFo,t0,3,0.30928
 ProEnFo,toto,3,0.029275
+ProEnFo,tabpfn_ts,3,0.633829
 ProEnFo,bolt,3,0.0
 ProEnFo,tirex2,3,0.0
 ProEnFo,moirai2,3,0.0
@@ -41,6 +45,7 @@ Retail,timesfm3,14,0.023481
 Retail,timesfm25,14,-0.004676
 Retail,t0,14,0.012053
 Retail,toto,14,0.002394
+Retail,tabpfn_ts,14,0.011229
 Retail,bolt,14,0.0
 Retail,tirex2,14,0.0
 Retail,moirai2,12,0.0
@@ -50,6 +55,7 @@ Rohlik,timesfm3,4,0.146218
 Rohlik,timesfm25,4,0.081084
 Rohlik,t0,4,0.03573
 Rohlik,toto,4,-0.010938
+Rohlik,tabpfn_ts,4,0.038332
 Rohlik,bolt,4,0.0
 Rohlik,tirex2,4,0.0
 Rohlik,moirai2,3,0.0
@@ -59,6 +65,7 @@ Solar,timesfm3,2,0.403387
 Solar,timesfm25,2,0.02115
 Solar,t0,2,0.39892
 Solar,toto,2,-0.006144
+Solar,tabpfn_ts,2,0.221541
 Solar,bolt,2,0.0
 Solar,tirex2,2,0.0
 Solar,moirai2,2,0.0
@@ -68,6 +75,7 @@ UCI air,timesfm3,2,0.111918
 UCI air,timesfm25,2,0.125953
 UCI air,t0,2,0.068704
 UCI air,toto,2,-0.008694
+UCI air,tabpfn_ts,2,0.197608
 UCI air,bolt,2,0.0
 UCI air,tirex2,2,0.0
 UCI air,moirai2,2,0.0
@@ -77,6 +85,7 @@ UK COVID,timesfm3,4,0.022996
 UK COVID,timesfm25,4,0.0
 UK COVID,t0,4,0.003545
 UK COVID,toto,4,0.042874
+UK COVID,tabpfn_ts,4,0.03375
 UK COVID,bolt,4,0.0
 UK COVID,tirex2,4,0.0
 UK COVID,moirai2,3,0.0

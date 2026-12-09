@@ -1,6 +1,6 @@
 {
   "input": "results\\full_sweep.jsonl",
-  "rows": 844,
+  "rows": 940,
   "tasks": 46,
   "models": [
     "chronos2",
@@ -9,23 +9,24 @@
     "timesfm25",
     "t0",
     "toto",
+    "tabpfn_ts",
     "bolt",
     "tirex2",
     "moirai2"
   ],
-  "cells": 406,
+  "cells": 452,
   "blind_rows": 272,
   "nonzero_blind_rows": 0,
   "max_gap_cell": {
     "task": "epf_de/xwin",
     "domain": "EPF price",
-    "model": "chronos2_synth",
+    "model": "tabpfn_ts",
     "n": 2,
-    "intact": 1.418874,
-    "swapped": 3.126435,
-    "timeperm": 2.985138,
-    "swap_gap": 1.70756,
-    "timeperm_gap": 1.566264
+    "intact": 1.434475,
+    "swapped": 3.820283,
+    "timeperm": 4.145917,
+    "swap_gap": 2.385808,
+    "timeperm_gap": 2.711441
   },
   "min_gap_cell": {
     "task": "uk_covid_nation_1W/cumulative/w0|multi3",

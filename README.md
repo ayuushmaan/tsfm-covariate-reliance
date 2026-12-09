@@ -6,7 +6,7 @@ Benchmarks report accuracy *with covariates present* but never check whether the
 
 > Paper: AI4TS-style workshop submission, 7 pages excluding references/appendix. Inference-only — no pretraining.
 
-## Why this matters (hire me pitch)
+## Why this matters
 
 - **Real gap:** `fev-bench` (100 tasks, 46 with covariates, Sep 2025) reports accuracy gains from covariates, but with-vs-without comparisons do not show whether a model uses covariate identity at inference.
 - **Cheap, decisive probe:** inference-only corruptions (cross-series swap, time permutation) work on any published checkpoint. No training, one GPU-night.
@@ -117,7 +117,7 @@ python scripts/audit/make_paper_figures.py results/rebuilt/table_full.csv --outd
 `paper/claims_map.csv` maps each paper claim to its table/figure, formal proposition,
 and reproduction command. The raw per-cell bank is `results/full_sweep.jsonl`;
 chunk files exported from the GPU box belong in `results/raw_chunks/full_*.jsonl`.
-The current bank has 844 seed-level rows over 46 tasks and 9 models; `m5_1D` uses the
+The current bank has 940 seed-level rows over 46 tasks and 10 models (including TabPFN-TS v3 run); `m5_1D` uses the
 same 64-series preselection as other large retail tasks, and TabPFN-TS is omitted
 because inference requires a license token that was unavailable in the sandbox.
 

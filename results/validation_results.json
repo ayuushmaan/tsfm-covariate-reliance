@@ -1,7 +1,7 @@
 {
-  "path": "results\\full_sweep.jsonl",
-  "rows": 844,
-  "models": 9,
+  "path": "results\\full_sweep_with_tabpfn.jsonl",
+  "rows": 940,
+  "models": 10,
   "tasks": 46,
   "seeds": [
     0,
@@ -9,7 +9,7 @@
     2
   ],
   "modes": {
-    "real": 844
+    "real": 940
   },
   "blind_rows": 272,
   "nonzero_blind_rows": 0,
@@ -19,6 +19,7 @@
     "chronos2_synth": 96,
     "moirai2": 80,
     "t0": 96,
+    "tabpfn_ts": 96,
     "timesfm25": 92,
     "timesfm3": 96,
     "tirex2": 96,

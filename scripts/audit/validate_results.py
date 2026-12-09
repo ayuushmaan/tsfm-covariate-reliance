@@ -104,8 +104,8 @@ def validate(path: Path, expected_rows: int, expected_models: int, expected_task
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", nargs="?", default="results/full_sweep.jsonl")
-    parser.add_argument("--expected-rows", type=int, default=844)
-    parser.add_argument("--expected-models", type=int, default=9)
+    parser.add_argument("--expected-rows", type=int, default=940)
+    parser.add_argument("--expected-models", type=int, default=10)
     parser.add_argument("--expected-tasks", type=int, default=46)
     parser.add_argument("--summary", default=None)
     args = parser.parse_args()

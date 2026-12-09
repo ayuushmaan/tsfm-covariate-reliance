@@ -150,16 +150,17 @@ a swap. Positive planted and real-data gaps are the evidence of transmission for
 those model--task pairs.
 
 \section{Setup}
-\paragraph{Models.} Nine open checkpoints: Chronos-2 \citep{ansari2025chronos2} and its
+\paragraph{Models.} Ten open checkpoints: Chronos-2 \citep{ansari2025chronos2} and its
 synthetic-pretraining variant, TimesFM-3.0 and TimesFM-2.5 (XReg)
 \citep{das2024timesfm}, $t_0$-alpha \citep{meyer2026t0}, Toto 1.0 \citep{toto2024},
+TabPFN-TS \citep{hoo2025tabpfn} (local TabPFN-v2 backend),
 TiRex \citep{auer2025tirex}, Moirai 2.0 \citep{liu2025moirai2}, and Chronos-Bolt
 \citep{ansari2024chronos}. All adapters
 implement one signature, $f(y_{\text{past}}, X_{\text{past}}, X_{\text{future}})
 \rightarrow (N, H)$, so adding a model does not touch the harness.
 
 \paragraph{Tasks and protocol.} All 46 fev-bench tasks that declare covariates
-\citep{shchur2025fev} are covered; \texttt{m5\_1D} uses the same series subsample
+\citep{shchur2025fev} are covered (940 seed-level rows: 10 models $\times$ 46 tasks, 2--3 seeds); \texttt{m5\_1D} uses the same series subsample
 applied before array conversion, and the full inventory is in Appendix~A. Known, past-only, and
 static columns are taken from the benchmark's own declarations, not from NaN
 heuristics. Categoricals are factorized to codes and decoded by adapters that expect

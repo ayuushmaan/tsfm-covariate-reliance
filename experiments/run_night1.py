@@ -222,6 +222,7 @@ def run_real(args, out: Path) -> None:
                     row = result.to_dict()
                     row["mode"] = "real"
                     rows.append(row)
+                    _bank(out, [row])
                     print(f"{task_name} s={seed} {name}: gap={result.swap_gap:+.4f}")
         else:
             windows = []
@@ -239,9 +240,8 @@ def run_real(args, out: Path) -> None:
                     row = result.to_dict()
                     row["mode"] = "real"
                     rows.append(row)
+                    _bank(out, [row])
                     print(f"{task_name} s={seed} {name}: gap={result.swap_gap:+.4f}")
-    if rows:
-        _bank(out, rows)
     print(f"[real] {len(rows)} rows banked to {out}")
 
 

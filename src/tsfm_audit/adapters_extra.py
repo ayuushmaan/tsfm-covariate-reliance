@@ -360,8 +360,19 @@ def make_tabpfn_predict(pipeline: Any, ids=None) -> PredictFn:
         vals = []
         for sid in _ids:
             g = out[out["item_id"] == sid].sort_values("timestamp")["target"].to_numpy(dtype=float)
-            vals.append(g[:H])
-        return np.stack(vals)
+            g = np.asarray(g[:H], dtype=float)
+            if g.shape[0] != H:
+                if g.shape[0] == 0:
+                    g = np.full(H, np.nan)
+                else:
+                    g = np.resize(g, H)
+            vals.append(g)
+        try:
+            return np.stack(vals)
+        except Exception:
+            m = max(v.shape[0] for v in vals)
+            vals = [np.pad(v, (0, m - v.shape[0]), constant_values=np.nan) if v.shape[0] < m else v[:m] for v in vals]
+            return np.stack(vals)[:, :H]
 
     predict.__name__ = "tabpfn_ts"
     return predict
