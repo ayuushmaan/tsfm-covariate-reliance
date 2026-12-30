@@ -12,8 +12,6 @@ Benchmarks report accuracy *with covariates present* but never check whether the
 - **Cheap, decisive probe:** inference-only corruptions (cross-series swap, time permutation) work on any published checkpoint. No training, one GPU-night.
 - **What I built:** a model-agnostic harness + planted-signal dose-response + ceiling regression, with a portable dry-run and a documented GPU-box sweep.
 
-**Skills demonstrated:** zero-shot TSFM evaluation (Chronos-2, TimesFM-3, Moirai-2, Toto, TabPFN-TS, TiRex), `fev` benchmark integration, robust metrics (MASE/WQL/SQL), experimental design (swap seeds, ablations), Python packaging, figure/table generation for papers.
-
 ## Key idea in 30 seconds
 
 ```
@@ -31,7 +29,7 @@ covariate reliance (swap gap) = score(swapped) - score(intact)   # >0 means mode
 ## Repo layout
 
 ```
-src/tsfm_audit/      # importable library (the hireable artifact)
+src/tsfm_audit/      # importable library
   probes.py          # swap_across_series, permute_time, truncate_context
   planted.py         # synthetic generator: y = dynamics + β·lagged x
   metrics.py         # MASE, WQL, skill scores
@@ -117,9 +115,7 @@ python scripts/audit/make_paper_figures.py results/rebuilt/table_full.csv --outd
 `paper/claims_map.csv` maps each paper claim to its table/figure, formal proposition,
 and reproduction command. The raw per-cell bank is `results/full_sweep.jsonl`;
 chunk files exported from the GPU box belong in `results/raw_chunks/full_*.jsonl`.
-The current bank has 940 seed-level rows over 46 tasks and 10 models (including TabPFN-TS v3 run); `m5_1D` uses the
-same 64-series preselection as other large retail tasks, and TabPFN-TS is omitted
-because inference requires a license token that was unavailable in the sandbox.
+The current bank has 940 seed-level rows over 46 fev-bench covariate tasks and 10 models (`bolt`, `chronos2`, `chronos2_synth`, `moirai2`, `t0`, `tabpfn_ts`, `timesfm25`, `timesfm3`, `tirex2`, `toto`). TabPFN-TS is included (Molab v3 run: 96/96 rows, 0 errors). `m5_1D` uses the same 64-series preselection as other large retail tasks for comparability.
 
 ## Verified facts (Oct 2026)
 
@@ -135,7 +131,7 @@ because inference requires a license token that was unavailable in the sandbox.
 
 Position vs concurrent work: Won (shuffle gain, 3 models), Berthelier et al. (planted same-time, 2 models), t0 (shift/perm on 1 task) — cite & contrast; we do benchmark-wide + dose-response. Term: **"covariate reliance" / "swap gap"** (not "dependence" — Pan & Ezzat use that for with-vs-without).
 
-## Results (9 models × 46 fev-bench covariate tasks)
+## Results (10 models × 46 fev-bench covariate tasks)
 
 ![Swap gap per model per domain](results/study2_reliance_by_domain.png)
 ![With-vs-without covariates on rohlik](results/study2_feature_distraction_rohlik.png)
